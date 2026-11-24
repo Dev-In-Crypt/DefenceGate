@@ -29,6 +29,11 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<s
 /** WP-89: the codes and countries the supplier report's link carries (`cpv`, `buyerCountry`), read as plain text and checked by the API. */
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.slice(0, 200);
 
+/** QA D-21 (owner, 24 Nov 2026): winners that are not companies, by organisation id, with a line said on their page. */
+const NOT_A_COMPANY: Record<string, string> = {
+  '430374': 'A US government agency, not a company: under the Foreign Military Sales programme the US government sells to a foreign buyer, and the agency signs for it. The company that makes the item is not named in these notices.',
+};
+
 /** Whether this profile shows anything from PLACSP (WP-61): a notice from it, or a TED notice it also published. */
 function fromPlacsp(s: Supplier): boolean {
   return s.notices.some((n) => PLACSP_CODES.includes(n.source ?? '') || (n.alsoPublished ?? []).some((r) => PLACSP_CODES.includes(r.source ?? '')));
@@ -97,6 +102,9 @@ export default async function SupplierPage({ params, searchParams }: Props) {
           </FactCell>
           {s.identifiers.length > 0 && <FactCell label="Registration number as published">{s.identifiers.join(', ')}</FactCell>}
         </FactsGrid>
+        {NOT_A_COMPANY[s.slug.split('-')[0]] && (
+          <p className="m-0 max-w-prose text-body font-semibold" data-not-a-company>{NOT_A_COMPANY[s.slug.split('-')[0]]}</p>
+        )}
         {s.namesAsStated.length > 1 && (
           <p className="m-0 max-w-prose text-small text-ink-muted">Also published as: {s.namesAsStated.slice(1).join('; ')}.</p>
         )}
