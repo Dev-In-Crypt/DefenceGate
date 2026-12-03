@@ -8,7 +8,7 @@ import { visit } from './helpers';
  * (E2E_FAKE_ACCOUNTS). Screenshots go to WP176_SHOTS when it is set (the self-check).
  */
 const SHOTS = process.env.WP176_SHOTS;
-const HOME = { title: /DefenceGate/, h1: /Win, partner, qualify\./ };
+const HOME = { title: /DefenceGate Hub/, h1: /Win, partner, qualify\./ };
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
 
 async function shot(page: Page, name: string, full = false) {
@@ -50,7 +50,7 @@ test.describe('demo data', () => {
     await visit(page, '/', HOME);
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.getByRole('navigation', { name: 'Main menu' });
-    for (const [label, href] of [['About DefenceGate', '/about'], ['Pricing', '/pricing'], ['Methodology', '/methodology'], ['Source status', '/data'], ['Glossary', '/glossary']]) {
+    for (const [label, href] of [['About DefenceGate Hub', '/about'], ['Pricing', '/pricing'], ['Methodology', '/methodology'], ['Source status', '/data'], ['Glossary', '/glossary']]) {
       await expect(menu.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href);
     }
     await shot(page, 'phone-menu', true);

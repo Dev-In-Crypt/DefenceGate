@@ -64,7 +64,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     id: 'dual-use', term: 'Dual-use',
-    body: 'Goods, software or technology that can serve both civil and military purposes. In EU export law the word has a specific legal meaning, set by Regulation (EU) 2021/821. On a funding call here, “dual-use” is a label DefenceGate gives, and the label is ours, not the programme’s, and not an export-control classification. We give it to all Digital Europe calls, to Horizon Europe’s civil-security, digital, industry and space areas and the European Innovation Council, and to Connecting Europe military-mobility topics. Calls under a defence programme (EDF, EDIP) are labelled defence. Because the rule names whole programmes, most open calls carry the label.',
+    body: 'Goods, software or technology that can serve both civil and military purposes. In EU export law the word has a specific legal meaning, set by Regulation (EU) 2021/821. On a funding call here, “dual-use” is a label DefenceGate Hub gives, and the label is ours, not the programme’s, and not an export-control classification. We give it to all Digital Europe calls, to Horizon Europe’s civil-security, digital, industry and space areas and the European Innovation Council, and to Connecting Europe military-mobility topics. Calls under a defence programme (EDF, EDIP) are labelled defence. Because the rule names whole programmes, most open calls carry the label.',
     source: 'EUR-Lex',
     see: { label: 'The rule in the methodology', href: '/methodology#s-what-defence-and-dual-use-mean-here' },
   },
@@ -164,7 +164,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     id: 'notice-amendment', term: 'Notice amendment and corrigendum',
-    body: 'A buyer can correct or change a published notice, for example to move a deadline or fix a value. On TED this is done with a corrigendum or a change notice; a national portal may change the notice in place. DefenceGate keeps each version it observes in which the title, buyer, country, procedure, legal basis, value, currency, publication date, deadline, product codes, source link or status changed, so the record shows what changed and when we saw it.',
+    body: 'A buyer can correct or change a published notice, for example to move a deadline or fix a value. On TED this is done with a corrigendum or a change notice; a national portal may change the notice in place. DefenceGate Hub keeps each version it observes in which the title, buyer, country, procedure, legal basis, value, currency, publication date, deadline, product codes, source link or status changed, so the record shows what changed and when we saw it.',
     see: { label: 'How versions are kept', href: '/methodology' },
   },
   {
@@ -192,7 +192,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     id: 'security-clearance', term: 'Security clearance',
-    body: 'An official decision that a company or a person may handle classified information up to a stated level. It is issued by a national security authority. A notice that requires one says so in its conditions. For TED notices from 2024 on DefenceGate shows whether the notice has a security-clearance field; that field also carries sanctions declarations and criminal-record certificates, so its presence does not mean clearance is required, and for other notices the field is not read.',
+    body: 'An official decision that a company or a person may handle classified information up to a stated level. It is issued by a national security authority. A notice that requires one says so in its conditions. For TED notices from 2024 on DefenceGate Hub shows whether the notice has a security-clearance field; that field also carries sanctions declarations and criminal-record certificates, so its presence does not mean clearance is required, and for other notices the field is not read.',
   },
   {
     id: 'source-status', term: 'Source status',

@@ -8,7 +8,7 @@ import { visit } from './helpers';
 
 test('a call outside the scope rule says so, is not indexed and has no dual-use or closing label', { tag: '@fake-api' }, async ({ page }) => {
   await visit(page, '/funding/9001-wp132-call-9001', { title: /RAISE/, h1: 'RAISE doctoral networks' });
-  await expect(page.locator('[data-out-of-scope]')).toContainText('outside DefenceGate’s scope');
+  await expect(page.locator('[data-out-of-scope]')).toContainText('outside DefenceGate Hub’s scope');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('main')).not.toContainText('Closing soon');
   await expect(page.locator('main').getByText('Dual-use', { exact: true })).toHaveCount(0);

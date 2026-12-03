@@ -101,7 +101,7 @@ export default async function CallDetailPage({ params }: Props) {
   const related = relatedCallsFrom(call, (await openCalls).items);
   const d = getCallDeadline(call);
   const closed = d.state === 'closed';
-  // WP-132: a call outside DefenceGate's scope (WP-109) has no dual-use label, no "Closing soon", no "Can you apply?": its page says why
+  // WP-132: a call outside DefenceGate Hub's scope (WP-109) has no dual-use label, no "Closing soon", no "Can you apply?": its page says why
   const outOfScope = call.outOfScope === true;
   // WP-132: the source stopped listing it (the status says since when it was last listed: lastSeenAt)
   const unlisted = call.status === 'unlisted';
@@ -208,7 +208,7 @@ export default async function CallDetailPage({ params }: Props) {
         )}
         {outOfScope && (
           <p className="m-0 max-w-prose text-body font-semibold" data-out-of-scope>
-            This call is outside DefenceGate’s scope: it is not a defence or dual-use call under the rule we apply, so it is not in our lists,
+            This call is outside DefenceGate Hub’s scope: it is not a defence or dual-use call under the rule we apply, so it is not in our lists,
             counts, alerts or calendar. The page stays so that a link to it still works; the official call text is at the source.
           </p>
         )}

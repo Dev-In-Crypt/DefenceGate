@@ -12,7 +12,7 @@ import { RegisterForm } from '@/components/account/signin-form';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = buildMetadata({
   title: 'Create an account',
-  description: 'Create a DefenceGate account with your e-mail address and a password, to save searches, follow buyers and keep a shortlist.',
+  description: 'Create a DefenceGate Hub account with your e-mail address and a password, to save searches, follow buyers and keep a shortlist.',
   path: '/signup',
   noindex: true,
 });

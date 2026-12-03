@@ -238,7 +238,7 @@ def test_the_whole_document_is_valid_html_with_five_sections_and_the_footer():
                    today=date(2026, 11, 14))
     valid_html(doc)
     assert doc.count('class="report-section"') == 5
-    assert "Pilot report, prepared by DefenceGate on 14 November 2026." in doc
+    assert "Pilot report, prepared by DefenceGate Hub on 14 November 2026." in doc
     assert "@page { size: A4" in doc and "<script" not in doc
     assert ("partners", "DE", None) in src.asked and ("partners", None, "UA") in src.asked
     assert [a[1] for a in src.asked if a[0] == "project"] == ["1", "2", "3", "9"]

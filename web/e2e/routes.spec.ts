@@ -18,7 +18,7 @@ async function openFilters(page: import('@playwright/test').Page) {
 // What's new (its link is still on the page, in the footer).
 test('home: the tasks, the site search, the honest alerts button and what changed', async ({ page }) => {
   await visit(page, '/', {
-    title: /DefenceGate/,
+    title: /DefenceGate Hub/,
     h1: 'Win, partner, qualify.',
     text: ['Find tenders and funding', 'Find partners', 'Check if my company qualifies'],
   });
@@ -31,7 +31,7 @@ test('home: the tasks, the site search, the honest alerts button and what change
 
 // WP-121 (moved): the tile's tenders action (the tile became two actions, tenders and funding)
 test('home: "Find tenders and funding" lands on /tenders, where a country and a CPV set the filters', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   await Promise.all([page.waitForURL(/\/tenders$/), page.getByRole('list', { name: 'What do you want to know?' }).getByRole('link', { name: /^Browse tenders/ }).click()]);
   await expect(page.locator('h1').first()).toHaveText('Tenders');
   await visit(page, '/tenders?country=PL&cpv=35', { title: /tenders/i, h1: 'Tenders' });
@@ -63,7 +63,7 @@ test('a tender detail page', async ({ page }) => {
   const first = page.locator('a[href^="/tenders/"]:not([href$=".csv"]):not([href^="/tenders/ending"])').first();
   const href = await first.getAttribute('href');
   expect(href, 'a tender link on /tenders').toMatch(/^\/tenders\/\d+/);
-  await visit(page, href!, { title: /DefenceGate/, h1: /.+/, text: ['Version history'] });
+  await visit(page, href!, { title: /DefenceGate Hub/, h1: /.+/, text: ['Version history'] });
 });
 
 test('/funding', async ({ page }) => {
@@ -135,7 +135,7 @@ test('a tender card says why it is on the list and shows the deadline in the buy
 });
 
 test('the header has Market overview under Tenders & funding, and Methodology is in the footer under About the data (WP-86, WP-117)', async ({ page, isMobile }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
   const nav = page.getByRole('navigation', { name: isMobile ? 'Main menu' : 'Main' });
   // On a desktop the Tenders & funding menu opens on hover.
@@ -170,7 +170,7 @@ test('/data and /methodology say the same about the national portals and name Ge
 });
 
 test('the home page never prints a dash for a counter', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   // WP-117: the hero's figures (a list of terms) became the figures of the three question tiles; a figure the data service did
   // not give is left out, never printed as a dash.
   const figures = page.locator('[data-tile] [data-figure]');

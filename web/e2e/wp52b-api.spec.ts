@@ -144,8 +144,8 @@ test('T16 / T18 / T11: sources by their rhythm, a partial run with its reason, a
   await expect(card('European Defence Fund: project factsheets')).toContainText('Why the last run is partial: 1 factsheets could not be read');
   await expect(card('Plataforma de Contratación del Sector Público')).toContainText('Met expected minimum');
   // A notice with a change seen, and one without.
-  await visit(page, '/tenders/301-notice-301', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/tenders/301-notice-301', { title: /DefenceGate Hub/, h1: /.+/ });
   await expect(page.getByText('Last change seen at the source').first()).toBeVisible();
-  await visit(page, '/tenders/302-notice-302', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/tenders/302-notice-302', { title: /DefenceGate Hub/, h1: /.+/ });
   await expect(page.getByText('First seen by us').first()).toBeVisible();
 });

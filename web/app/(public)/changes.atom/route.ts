@@ -11,7 +11,7 @@ import { SITE } from '@/lib/seo';
  * procedure), one entry per notice per day. `country`, `scope` and the tender list's filters (q, cpv, deadline and value range:
  * WP-87) narrow it like the page; a parameter it does not read is a 422. WP-100: a paged feed (RFC 5005): `page` 1 (the
  * default) holds the newest FEED_PAGE_ENTRIES, `rel="next"` leads to the older ones, and the subtitle says how many there
- * are; the title names the search ("DefenceGate: radar, DE+PL"). It answers conditional requests (ETag and Last-Modified)
+ * are; the title names the search ("DefenceGate Hub: radar, DE+PL"). It answers conditional requests (ETag and Last-Modified)
  * and is kept five minutes (lib/api.ts getChangesForFeed). A digest week or a kind in the address is not a feed: it is dropped.
  */
 export async function GET(request: Request): Promise<Response> {
@@ -57,7 +57,7 @@ export async function GET(request: Request): Promise<Response> {
     origin: SITE.url.replace(/\/$/, ''),
     selfPath: at(asked),
     pagePath: `/changes${query}`,
-    title: search ? `DefenceGate: ${search}` : 'DefenceGate: what changed',
+    title: search ? `DefenceGate Hub: ${search}` : 'DefenceGate Hub: what changed',
     subtitle: feedSubtitle(data.windowDays, data.total, data.held, { page: asked, pages: data.feedPages, size: FEED_PAGE_ENTRIES }, funding.length),
     generatedAt: data.windowTo,
     ...(data.feedPages > 1 ? { first: at(1) } : {}),

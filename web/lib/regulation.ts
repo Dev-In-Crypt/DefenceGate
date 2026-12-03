@@ -62,7 +62,7 @@ export const entryUrl = (origin: string, code: string): string => `${origin}/reg
 
 /** A line to copy into a note: who, what, the event date, the day we last read the source, the address and the primary source. */
 export function citation(e: RegulationEntry, origin: string): string {
-  return `DefenceGate regulatory tracker, “${e.title}” (${STATUS_WORD[e.status].toLowerCase()}, event of ${e.eventDate}; source last checked ${e.checkedOn}). ${entryUrl(origin, e.code)}. Primary source: ${e.source.ref}, ${e.source.url}.`;
+  return `DefenceGate Hub regulatory tracker, “${e.title}” (${STATUS_WORD[e.status].toLowerCase()}, event of ${e.eventDate}; source last checked ${e.checkedOn}). ${entryUrl(origin, e.code)}. Primary source: ${e.source.ref}, ${e.source.url}.`;
 }
 
 /** Where a link of an entry leads on this site. A requirement is the readiness catalogue's page; a page is a path. */
@@ -95,12 +95,12 @@ export function buildRegulationAtom(feed: RegulationFeed, o: RegulationAtomOptio
     '<?xml-stylesheet type="text/css" href="/feed.css"?>',
     '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">',
     `  <id>${xmlText(tagId(o.origin, 'regulation'))}</id>`,
-    '  <title>DefenceGate: regulatory tracker</title>',
+    '  <title>DefenceGate Hub: regulatory tracker</title>',
     '  <subtitle>Changes in the rules that matter to a defence supplier, each with its primary source</subtitle>',
     `  <updated>${rfc3339(updated)}</updated>`,
     `  <link rel="self" type="application/atom+xml" href="${xmlText(`${o.origin}/regulation.atom`)}"/>`,
     `  <link rel="alternate" type="text/html" href="${xmlText(`${o.origin}/regulation`)}"/>`,
-    '  <author><name>DefenceGate</name></author>',
+    '  <author><name>DefenceGate Hub</name></author>',
     ...entries,
     '</feed>',
     '',

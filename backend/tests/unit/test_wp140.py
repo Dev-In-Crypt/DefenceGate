@@ -64,13 +64,18 @@ def test_the_published_versions_are_the_pages_and_the_archived_copies():
     assert accounts._version(accounts.PRIVACY_VERSION) >= accounts._version(accounts.PASSWORD_PRIVACY_VERSION)
     privacy = (PAGES / "privacy" / "page.tsx").read_text(encoding="utf-8")
     terms = (PAGES / "terms" / "page.tsx").read_text(encoding="utf-8")
-    # Privacy 1.10 was published on 15 November 2026 (1.9 on 11 November); terms stay 2.2 of 26 October. Each page names the version in force and
-    # its dated static copy exists.
-    assert f'lead="Version {accounts.PRIVACY_VERSION}, published 15 November 2026' in privacy
-    assert f'lead="Version {accounts.TERMS_VERSION}, published 26 October 2026' in terms
+    # Privacy 1.11 and terms 2.3 were published on 3 December 2026 (WP-178, the name DefenceGate Hub). Each page names the version in
+    # force and its dated static copy exists.
+    assert f'lead="Version {accounts.PRIVACY_VERSION}, published 3 December 2026' in privacy
+    assert f'lead="Version {accounts.TERMS_VERSION}, published 3 December 2026' in terms
     versions = ROOT / "docs" / "legal" / "versions"
-    assert (versions / f"privacy-v{accounts.PRIVACY_VERSION}-2026-11-15.md").is_file()
-    assert (versions / f"terms-v{accounts.TERMS_VERSION}-2026-10-26.md").is_file()
+    assert (versions / f"privacy-v{accounts.PRIVACY_VERSION}-2026-12-03.md").is_file()
+    assert (versions / f"terms-v{accounts.TERMS_VERSION}-2026-12-03.md").is_file()
+    # WP-178: terms 2.3 are 2.2 with the product's name DefenceGate Hub, and a new lead (line 4); line 0 is the copy's own header
+    old = (versions / "terms-v2.2-2026-10-26.md").read_text(encoding="utf-8").splitlines()
+    new = (versions / "terms-v2.3-2026-12-03.md").read_text(encoding="utf-8").splitlines()
+    assert [i for i, (a, b) in enumerate(zip(old, new, strict=True)) if a.replace("DefenceGate", "DefenceGate Hub") != b] == [0, 4]
+    assert "DefenceGate Hub Hub" not in terms and "DefenceGate data" not in terms and "DefenceGate Hub data" in terms
 
 
 def test_no_payment_text_is_published_yet():

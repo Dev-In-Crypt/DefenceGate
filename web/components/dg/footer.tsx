@@ -44,7 +44,7 @@ export function Footer({ health }: { health: Health }) {
               {LEGAL.map(({ label, href }) => <Link key={href} href={href} className={LINK}>{label}</Link>)}
             </nav>
             <p className="m-0 text-small text-ink-muted">
-              DefenceGate is an information service. It is not an official source and is not affiliated with the European Union, TED or any government. The original publication is authoritative: check it before you act. Nothing here is legal or professional advice.
+              DefenceGate Hub is an information service. It is not an official source and is not affiliated with the European Union, TED or any government. The original publication is authoritative: check it before you act. Nothing here is legal or professional advice.
             </p>
           </div>
           <div className="flex flex-col gap-0.5 font-sans text-small text-ink-muted lg:text-right">

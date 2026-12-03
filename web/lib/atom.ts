@@ -147,7 +147,7 @@ export function buildAtom(changes: Change[], o: AtomOptions, funding: FundingCha
     `  <link rel="self" type="application/atom+xml" href="${xmlText(self)}"/>`,
     `  <link rel="alternate" type="text/html" href="${xmlText(`${o.origin}${o.pagePath}`)}"/>`,
     ...(['first', 'prev', 'next'] as const).filter((r) => o[r]).map((r) => `  <link rel="${r === 'prev' ? 'previous' : r}" type="application/atom+xml" href="${xmlText(`${o.origin}${o[r]}`)}"/>`),
-    '  <author><name>DefenceGate</name></author>',
+    '  <author><name>DefenceGate Hub</name></author>',
     ...entries,
     '</feed>',
     '',

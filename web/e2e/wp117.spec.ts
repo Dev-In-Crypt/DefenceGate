@@ -4,7 +4,7 @@ import { visit } from './helpers';
 /**
  * WP-117 (docs/verification/home/wp117-selfcheck.md): the simpler home page of the owner's option A (25 October 2026). The owner's
  * headline and lead, one search, three question tiles with live counts, two short closing-soon lists, a trust line, the digest
- * without an e-mail field and four questions; "Why DefenceGate", "How it works" and the full FAQ moved to /about. The menu has four items.
+ * without an e-mail field and four questions; "Why DefenceGate Hub", "How it works" and the full FAQ moved to /about. The menu has four items.
  */
 
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
@@ -19,17 +19,17 @@ const listTotal = async (page: Page, path: string) => {
 };
 
 test('home: the owner’s headline and lead, one search and nothing else in the hero', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const hero = page.locator('section[aria-labelledby="hero"]');
   await expect(hero.locator('h1')).toHaveText('Win, partner, qualify. Across Europe’s defence market.');
   await expect(hero.locator('p').first()).toHaveText(LEAD);
   await expect(hero.getByRole('search')).toHaveCount(1);
   await expect(hero.getByRole('link')).toHaveCount(0);
   await expect(hero.getByRole('button')).toHaveText(['Search']);
-  // no statistics row, no examples, no CPV link, no "Why DefenceGate" on the home page
+  // no statistics row, no examples, no CPV link, no "Why DefenceGate Hub" on the home page
   await expect(page.locator('main dl')).toHaveCount(0);
   await expect(page.locator('#main a[href="/cpv"]')).toHaveCount(0);
-  for (const name of ['Why DefenceGate', 'How it works', 'Three questions, three parts', /What changed in the last/, 'Save searches and keep a shortlist']) {
+  for (const name of ['Why DefenceGate Hub', 'How it works', 'Three questions, three parts', /What changed in the last/, 'Save searches and keep a shortlist']) {
     await expect(page.getByRole('heading', { name }), String(name)).toHaveCount(0);
   }
 });
@@ -39,7 +39,7 @@ test('home: the owner’s headline and lead, one search and nothing else in the 
 // in EU-funded defence projects with their count (it opened the winners list, with the count of companies that won contracts); the check
 // tile says the questions it asks (it said "Five short sets of questions").
 test('home: exactly three tiles; each link leads to its page, with the live counts of those pages', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const tiles = page.locator('[data-tile]');
   await expect(tiles).toHaveCount(3);
   const hrefs = await tiles.evaluateAll((els) => els.map((e) => e.getAttribute('href')));
@@ -70,7 +70,7 @@ test('home: exactly three tiles; each link leads to its page, with the live coun
   expect(calls).toBe(await listTotal(page, '/funding'));
   expect(orgs).toBe(await listTotal(page, '/organisations'));
   // the supplier route that /check leads to
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   await expect(page.getByText('Make parts or provide services?')).toBeVisible();
   await expect(page.getByRole('link', { name: 'See who buys what you make' })).toHaveAttribute('href', '/readiness/supplier');
   // keyboard: the first action takes focus and shows it. WP-166 (moved on purpose): the consortium path's first step comes before the tiles
@@ -83,7 +83,7 @@ test('home: exactly three tiles; each link leads to its page, with the live coun
 });
 
 test('home: the closing-soon lists have at most three compact rows and a link to the full list', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   for (const [id, href, more] of [['closing-tenders', '/tenders', /^All [\d,]+ open tenders?$/], ['closing', '/funding', /^All [\d,]+ open calls?$/]] as const) {
     const list = page.locator(`section[aria-labelledby="${id}"]`);
     const rows = list.locator('li');
@@ -108,7 +108,7 @@ test('home: the closing-soon lists have at most three compact rows and a link to
 });
 
 test('home: the trust line, the digest without an e-mail field, four questions and a link to the rest', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const trust = page.getByRole('region', { name: 'About the data' });
   await expect(trust.locator('[data-trust="sources"]')).toContainText(/^\d+ tender and \d+ funding sources?$/);   // WP-131: the two kinds apart
   await expect(trust.locator('[data-trust="update"]')).toContainText(/^Last update \d{1,2} \w{3} \d{4}, \d{2}:\d{2} UTC$/);
@@ -128,11 +128,11 @@ test('home: the trust line, the digest without an e-mail field, four questions a
   expect(await faqOf(page)).toEqual(asked.map((q) => q.trim()));
 });
 
-test('/about carries Why DefenceGate, How it works and every question; its structured data the ones home does not show', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+test('/about carries Why DefenceGate Hub, How it works and every question; its structured data the ones home does not show', async ({ page }) => {
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const home = await faqOf(page);
-  await visit(page, '/about', { title: /About/i, h1: 'About DefenceGate' });
-  await expect(page.getByRole('heading', { name: 'Why DefenceGate', exact: true })).toBeVisible();
+  await visit(page, '/about', { title: /About/i, h1: 'About DefenceGate Hub' });
+  await expect(page.getByRole('heading', { name: 'Why DefenceGate Hub', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Many portals, one list' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works', exact: true })).toBeVisible();
   for (const name of ['We collect', 'You search and filter', 'You verify and act']) await expect(page.getByRole('heading', { name })).toBeVisible();
@@ -147,7 +147,7 @@ test('/about carries Why DefenceGate, How it works and every question; its struc
 });
 
 test('the header has four items (by the three questions and What’s new)', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   if (isMobile(page)) {
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.getByRole('navigation', { name: 'Main menu' });
@@ -162,7 +162,7 @@ test('the header has four items (by the three questions and What’s new)', asyn
 
 test('home at 375 px: no horizontal scroll; the tiles and the lists stack', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const w = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
   expect(w.s).toBeLessThanOrEqual(w.c);
   const lefts = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));

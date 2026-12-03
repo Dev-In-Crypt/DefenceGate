@@ -16,7 +16,7 @@ const box = (page: Page, selector: string) =>
 // the lead and the search, and the figures that remain stand in the question tiles under it.
 test('home: the hero is the headline, the lead and the search, with no figures beside them, and is not taller than 760 px', async ({ page }) => {
   test.skip(isMobile(page), 'the hero is one column on a phone');
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const hero = await box(page, 'section[aria-labelledby="hero"]');
   const h1 = await box(page, '#hero');
   const form = await box(page, 'section[aria-labelledby="hero"] form[role="search"]');
@@ -28,7 +28,7 @@ test('home: the hero is the headline, the lead and the search, with no figures b
 });
 
 test('home: the three parts are named once, there is no block that only promises, and the funding counter is not shown twice', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   await expect(page.getByRole('heading', { name: 'What is open?', exact: true })).toHaveCount(1);
   await expect(page.getByRole('heading', { name: /being prepared/i })).toHaveCount(0);
   await expect(page.getByText('open funding calls', { exact: true })).toHaveCount(1);
@@ -92,7 +92,7 @@ test('the footer is a compact card (400 px or less from lg) and keeps its links'
   // WP-86: six groups (the header's four, About the data, About) and the legal line: 360 became 400.
   if (!isMobile(page)) expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(400);
   // WP-86: each label is the h1 of its page
-  for (const name of ['Imprint', 'Privacy notice', 'Terms of use', 'About DefenceGate', 'Source status', 'Funding', 'Check my company']) {
+  for (const name of ['Imprint', 'Privacy notice', 'Terms of use', 'About DefenceGate Hub', 'Source status', 'Funding', 'Check my company']) {
     await expect(footer.getByRole('link', { name, exact: true })).toBeVisible();
   }
   // links are at least 32 px high (44 on a phone)
@@ -103,8 +103,8 @@ test('the footer is a compact card (400 px or less from lg) and keeps its links'
 test('the header: primary targets are at least 44 px high', async ({ page }) => {
   await visit(page, '/about', { title: /About/i, h1: 'About' });
   const targets = isMobile(page)
-    ? page.getByRole('link', { name: 'DefenceGate home' }).or(page.getByRole('button', { name: /menu/i })).or(page.getByRole('button', { name: /Switch to/ }))
-    : page.getByRole('navigation', { name: 'Main' }).getByRole('link').or(page.getByRole('link', { name: 'DefenceGate home' }).first());
+    ? page.getByRole('link', { name: 'DefenceGate Hub home' }).or(page.getByRole('button', { name: /menu/i })).or(page.getByRole('button', { name: /Switch to/ }))
+    : page.getByRole('navigation', { name: 'Main' }).getByRole('link').or(page.getByRole('link', { name: 'DefenceGate Hub home' }).first());
   const heights = await targets.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height).filter((h) => h > 0));
   expect(heights.length).toBeGreaterThan(0);
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(43.5);

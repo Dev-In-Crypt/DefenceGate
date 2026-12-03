@@ -10,7 +10,7 @@ import { visit } from './helpers';
 const CALL = '/funding/1-edf-2026-additive-manufacturing-spare-parts';
 
 test('a call page lists its cut-offs and says whose budget the figure is', async ({ page }) => {
-  await visit(page, CALL, { title: /DefenceGate/, h1: 'Additive manufacturing of certified spare parts' });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: 'Additive manufacturing of certified spare parts' });
   const cuts = page.locator('[data-cut-offs]');
   await expect(cuts).toHaveText('29 Sep 2026 (passed); 26 Nov 2026; 2 Mar 2027');
   await expect(page.getByText('All cut-offs', { exact: true })).toBeVisible();
@@ -19,7 +19,7 @@ test('a call page lists its cut-offs and says whose budget the figure is', async
 });
 
 test('"N conditions to check" lists exactly those N', async ({ page }) => {
-  await visit(page, CALL, { title: /DefenceGate/, h1: 'Additive manufacturing of certified spare parts' });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: 'Additive manufacturing of certified spare parts' });
   const box = page.locator('[data-apply-summary]');
   await box.getByLabel('Your country').selectOption('PL');
   await box.getByLabel('Your kind of organisation').selectOption('sme');
@@ -31,6 +31,6 @@ test('"N conditions to check" lists exactly those N', async ({ page }) => {
 test('the country chips of /funding open all of that country’s calls, and /check words the Spanish entry neutrally', async ({ page }) => {
   await visit(page, '/funding', { title: /funding/i, h1: /funding/i });
   await expect(page.getByRole('link', { name: 'SE Sweden' })).toHaveAttribute('href', '/funding?country=SE&status=all');
-  await visit(page, '/check', { title: /DefenceGate/, h1: /./ });
+  await visit(page, '/check', { title: /DefenceGate Hub/, h1: /./ });
   await expect(page.getByRole('link', { name: /I make parts in Spain/ })).not.toContainText('cars');
 });

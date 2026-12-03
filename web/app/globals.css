@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
- * DefenceGate design tokens — same names as the design system (tokens/*.css).
+ * DefenceGate Hub design tokens — same names as the design system (tokens/*.css).
  * Light on :root, dark on [data-theme="dark"]. Never use raw hex in components.
  */
 @layer base {

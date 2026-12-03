@@ -4,9 +4,9 @@ import { setAsideNote, versionCountLine, winnersNotReadLine } from './award-line
 
 // winners not read: a core award not read yet, an award outside the core scope, and every case that says nothing
 const base = { statusNative: 'awarded', scope: 'core' as const, winnersRead: false, awardedTo: [], awardedPersons: 0 };
-assert.equal(winnersNotReadLine(base), 'not read yet by DefenceGate; the original notice names the winners');
+assert.equal(winnersNotReadLine(base), 'not read yet by DefenceGate Hub; the original notice names the winners');
 const supply = winnersNotReadLine({ ...base, scope: 'supply' });            // 728479-2026, kept by its buyer alone
-assert.ok(supply?.startsWith('not read by DefenceGate: winners are read for the notices of the defence core scope'));
+assert.ok(supply?.startsWith('not read by DefenceGate Hub: winners are read for the notices of the defence core scope'));
 assert.equal(winnersNotReadLine({ ...base, winnersRead: true }), null);
 assert.equal(winnersNotReadLine({ ...base, winnersRead: undefined }), null);   // an older API: nothing claimed
 assert.equal(winnersNotReadLine({ ...base, statusNative: 'open' }), null);
@@ -20,9 +20,9 @@ assert.equal(setAsideNote({ kind: 'estimate', currency: 'EUR' }), null);
 assert.equal(setAsideNote({ kind: 'contract', currency: 'EUR', setAside: 5 }), null);
 assert.equal(setAsideNote(null), null);
 
-// the version count: the versions listed, DefenceGate's corrections (remapped re-reads) apart
-assert.equal(versionCountLine(1, 2), 'One version observed so far, and 2 corrections by DefenceGate (below).');
+// the version count: the versions listed, DefenceGate Hub's corrections (remapped re-reads) apart
+assert.equal(versionCountLine(1, 2), 'One version observed so far, and 2 corrections by DefenceGate Hub (below).');
 assert.equal(versionCountLine(3, 0), '3 versions observed.');
-assert.equal(versionCountLine(2, 1), '2 versions observed, and 1 correction by DefenceGate (below).');
+assert.equal(versionCountLine(2, 1), '2 versions observed, and 1 correction by DefenceGate Hub (below).');
 
 console.log('wp103 checks passed');

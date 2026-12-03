@@ -8,7 +8,7 @@ import { ResetRequestForm } from '@/components/account/signin-form';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = buildMetadata({
   title: 'Forgot your password',
-  description: 'Set a new password for your DefenceGate account through a link sent to your e-mail address.',
+  description: 'Set a new password for your DefenceGate Hub account through a link sent to your e-mail address.',
   path: '/reset',
   noindex: true,
 });

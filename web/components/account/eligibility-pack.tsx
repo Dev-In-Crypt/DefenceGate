@@ -48,7 +48,7 @@ export function EligibilityPack({ answer, base }: { answer: PackAnswer; base: st
     const url = URL.createObjectURL(new Blob([toCsv(PACK_CSV_HEADER, packCsvRows(pack.rows, base))], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `defencegate-eligibility-${answer.asOf.slice(0, 10)}.csv`;
+    a.download = `defencegatehub-eligibility-${answer.asOf.slice(0, 10)}.csv`;
     document.body.append(a);
     a.click();
     a.remove();

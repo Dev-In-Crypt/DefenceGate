@@ -123,6 +123,6 @@ test.describe('launch day, the main path, against the fake account API', () => {
     expect(csv.status()).toBe(200);
     expect(csv.headers()['content-type']).toContain('text/csv');
     expect(csv.headers()['cache-control']).toBe('private, no-store');
-    expect(csv.headers()['content-disposition']).toMatch(/^attachment; filename="defencegate-suppliers-/);
+    expect(csv.headers()['content-disposition']).toMatch(/^attachment; filename="defencegatehub-suppliers-/);
   });
 });

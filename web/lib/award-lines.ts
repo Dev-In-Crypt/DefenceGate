@@ -5,7 +5,7 @@ import type { FieldChange, Tender, TenderVersion } from './types';
 /**
  * WP-103: three lines of a tender page, kept here so a lib check can hold them.
  *
- * The winners of an award DefenceGate has not read: a core notice not read yet, or a notice outside the core scope,
+ * The winners of an award DefenceGate Hub has not read: a core notice not read yet, or a notice outside the core scope,
  * whose winners are not read at all (owner decision of 22 October 2026: the TED award load reads the core scope).
  * null when the page names winners, the notice is no award, or the API does not say (an older build).
  */
@@ -13,8 +13,8 @@ export function winnersNotReadLine(t: Pick<Tender, 'statusNative' | 'scope' | 'w
   if (t.winnersRead !== false || t.statusNative !== 'awarded') return null;
   if ((t.awardedTo ?? []).length > 0 || (t.awardedPersons ?? 0) > 0) return null;
   return t.scope === 'core'
-    ? 'not read yet by DefenceGate; the original notice names the winners'
-    : 'not read by DefenceGate: winners are read for the notices of the defence core scope, and this notice is listed for its buyer only; the original notice names them';
+    ? 'not read yet by DefenceGate Hub; the original notice names the winners'
+    : 'not read by DefenceGate Hub: winners are read for the notices of the defence core scope, and this notice is listed for its buyer only; the original notice names them';
 }
 
 /**
@@ -38,7 +38,7 @@ export function setAsideNote(v: { amount?: number; kind: string; currency: strin
 }
 
 /**
- * WP-108 (p10: "2 corrections (below)" with nothing below): each correction by DefenceGate in one line, said in the open under
+ * WP-108 (p10: "2 corrections (below)" with nothing below): each correction by DefenceGate Hub in one line, said in the open under
  * the version history: "Corrected 15 Oct 2026: Estimated value EUR 45,980 to EUR 38,000; Published 28 Sep 2026 to 3 Sep 2026".
  */
 export function correctionLines(versions: Pick<TenderVersion, 'detectedAt' | 'changes'>[]): string[] {
@@ -54,7 +54,7 @@ export function changeWords(changes: FieldChange[]): string {
   }).join('; ');
 }
 
-/** What a correction by DefenceGate is: our corrected reading of a notice we held. */
+/** What a correction by DefenceGate Hub is: our corrected reading of a notice we held. */
 export const CORRECTION_NOTE = 'We read the notice we already held again with a corrected reading: the publisher did not change it on this date, and it is not counted as a change.';
 
 /**
@@ -67,8 +67,8 @@ export function redatedLine(v: Pick<TenderVersion, 'redated'>): string | null {
     : null;
 }
 
-/** The versions listed, and DefenceGate's own corrections (remapped re-reads) apart: "3 versions observed" stood over one. */
+/** The versions listed, and DefenceGate Hub's own corrections (remapped re-reads) apart: "3 versions observed" stood over one. */
 export function versionCountLine(own: number, corrections: number): string {
   const head = own > 1 ? `${own} versions observed` : 'One version observed so far';
-  return corrections > 0 ? `${head}, and ${corrections} ${corrections === 1 ? 'correction' : 'corrections'} by DefenceGate (below).` : `${head}.`;
+  return corrections > 0 ? `${head}, and ${corrections} ${corrections === 1 ? 'correction' : 'corrections'} by DefenceGate Hub (below).` : `${head}.`;
 }

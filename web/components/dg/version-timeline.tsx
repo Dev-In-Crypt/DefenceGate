@@ -37,7 +37,7 @@ export function VersionTimeline({ versions }: { versions: TenderVersion[] }) {
             </div>
             <div className={cn('flex min-w-0 flex-col gap-0.5', !last && 'pb-5')}>
               <span className="font-mono text-mono text-ink-muted">
-                Version {seq} · {ver.historic ? 'Read by DefenceGate on' : ver.correction ? 'Corrected by DefenceGate on' : 'Detected'} <time dateTime={ver.detectedAt}>{formatDateUtc(ver.detectedAt)}</time>
+                Version {seq} · {ver.historic ? 'Read by DefenceGate Hub on' : ver.correction ? 'Corrected by DefenceGate Hub on' : 'Detected'} <time dateTime={ver.detectedAt}>{formatDateUtc(ver.detectedAt)}</time>
               </span>
               {ver.historic && (
                 <span className="text-small text-ink-muted">
@@ -48,7 +48,7 @@ export function VersionTimeline({ versions }: { versions: TenderVersion[] }) {
                 <span className="text-small text-ink-muted">{CORRECTION_NOTE}</span>
               )}
               {ver.changes.length === 0 ? (
-                <span className="text-body">First observed by DefenceGate</span>
+                <span className="text-body">First observed by DefenceGate Hub</span>
               ) : (
                 <ul className="m-0 flex list-none flex-col gap-1 p-0">
                   {ver.changes.map((c, n) => <li key={`${c.field}-${n}`} className="min-w-0 text-body">{describeChange(c)}</li>)}

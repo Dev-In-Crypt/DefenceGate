@@ -82,7 +82,7 @@ test('a link in running text is underlined', async ({ page }) => {
 test('the logo mark is visible on the dark header', async ({ browser }) => {
   const { page, context } = await open(browser, 'light', 'dark', '/');
   const m = await page.evaluate(() => {
-    const logo = document.querySelector('header a[aria-label="DefenceGate home"]')!;
+    const logo = document.querySelector('header a[aria-label="DefenceGate Hub home"]')!;
     const header = logo.closest('header')!.firstElementChild as HTMLElement;
     return { disc: getComputedStyle(logo.querySelector('svg circle')!).fill, gate: getComputedStyle(logo.querySelector('span span')!).color, bg: getComputedStyle(header).backgroundColor };
   });

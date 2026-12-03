@@ -18,7 +18,7 @@ type Feed = Awaited<ReturnType<typeof import('./api').getChangesForFeed>>;
 const etag = (p: Feed) => {
   assert.ok(p);
   return etagOf(buildAtom(p.items, {
-    origin: 'https://ci.example.test', selfPath: '/changes.atom', pagePath: '/changes', title: 'DefenceGate: what changed',
+    origin: 'https://ci.example.test', selfPath: '/changes.atom', pagePath: '/changes', title: 'DefenceGate Hub: what changed',
     subtitle: feedSubtitle(p.windowDays, p.total, p.held, { page: 1, pages: p.feedPages, size: 400 }), generatedAt: p.windowTo,
   }, p.funding ?? []));
 };

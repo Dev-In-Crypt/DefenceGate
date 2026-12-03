@@ -192,8 +192,8 @@ def test_account_mails_are_text_and_html_from_defencegate_with_the_same_link(cli
         time.sleep(0.05)
     (eml,) = tmp_path.glob("*.eml")
     msg = message_from_bytes(eml.read_bytes(), policy=policy.default)
-    assert msg["From"] == "DefenceGate <no-reply@example.test>"
-    assert msg["Subject"] == "Confirm your DefenceGate account"
+    assert msg["From"] == "DefenceGate Hub <no-reply@example.test>"
+    assert msg["Subject"] == "Confirm your DefenceGate Hub account"
     plain = msg.get_body(("plain",)).get_content()
     html = msg.get_body(("html",)).get_content()
     link = re.search(r"https://site\.test/auth/verify\?token=[A-Za-z0-9_-]{43}", plain).group(0)

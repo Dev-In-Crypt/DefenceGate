@@ -315,7 +315,7 @@ export function SupplierReport({ names }: { names: Record<string, string> }) {
     <div className="report flex flex-col gap-6 print:gap-0" data-print={print ?? undefined}>
       <style>{PRINT_CSS}</style>
       <header className="flex flex-col gap-3 print:mb-4">
-        <p className="m-0 font-mono text-mono text-ink-muted">DefenceGate supplier readiness report · generated {formatStamp(now().toISOString())}</p>
+        <p className="m-0 font-mono text-mono text-ink-muted">DefenceGate Hub supplier readiness report · generated {formatStamp(now().toISOString())}</p>
         {title}
         <p className="m-0 max-w-prose text-body font-semibold" data-disclaimer>{DISCLAIMER}</p>
         <div className="flex flex-col gap-2 print:hidden">

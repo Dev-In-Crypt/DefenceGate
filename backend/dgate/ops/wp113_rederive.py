@@ -1,7 +1,7 @@
 """WP-113: re-derive the stored rows the corrected source mappings change, from the raw store. Nothing is fetched.
 
 Notices go through `ops.remap_source` at epoch 113: the current version's own stored payload is mapped again and a
-versioned field that now differs is a new version (`changed_fields`, note `remapped`: a DefenceGate correction, never
+versioned field that now differs is a new version (`changed_fields`, note `remapped`: a DefenceGate Hub correction, never
 counted as the buyer's amendment); an attribute that differs is updated in place; no version is updated or deleted.
 
     fr_boamp       deadline (national forms in the buyer's zone, overseas buyers in theirs), legal basis 2014/24, /25, /23

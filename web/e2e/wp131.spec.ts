@@ -47,7 +47,7 @@ test('3: the trust line counts tender and funding sources apart, and "Last updat
   const brought = SOURCES.filter((s) => s.status !== 'failed' && s.status !== 'never' && s.records > 0 && s.lastRunAt).map((s) => s.lastRunAt!).sort().at(-1)!;
   const newest = SOURCES.map((s) => s.lastRunAt).filter((t): t is string => Boolean(t)).sort().at(-1)!;
   expect(newest, 'the fixture: the newest run is a failed one').not.toBe(brought);
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const trust = page.getByRole('region', { name: 'About the data' });
   await expect(trust.locator('[data-trust="sources"]')).toHaveText(`${tenders} tender and ${grants} funding sources`);
   await expect(trust.locator('[data-trust="update"]')).toHaveText(`Last update ${stamp(brought)}`);

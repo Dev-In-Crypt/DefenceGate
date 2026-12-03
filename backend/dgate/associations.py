@@ -10,7 +10,7 @@ grant made by hand is dated, reasoned and expiring). While the licence holds, an
     plan, and while no plan is on sale nobody is refused anything anyway (WP-124);
   - a member may opt in to the weekly digest by e-mail (`/v1/account/association`, the account page /app/association): the
     public issue of the last complete week (`weekly_digest.get_digest`, for the member's country and CPV codes), plain
-    text with the HTML form of `mailer.to_html`, sent under the association's name ("<name> via DefenceGate", the address
+    text with the HTML form of `mailer.to_html`, sent under the association's name ("<name> via DefenceGate Hub", the address
     ours) with its name in the heading, and a link that stops it without signing in (`unsubscribe_token`, which can do
     nothing else). The worker sends it (`run_digests`), and only while accounts are open (DGATE_ACCOUNTS_OPEN=1) and the
     relay is ready.
@@ -174,10 +174,10 @@ def render(issue: dict[str, Any], association: str, site: str, unsubscribe_url: 
     ) if s]
     body = (
         f"{association}: the weekly digest of defence tenders and funding, week {week}\n"
-        f"For the members of {association}, from DefenceGate ({scope}).\n\n"
+        f"For the members of {association}, from DefenceGate Hub ({scope}).\n\n"
         + ("\n\n".join(sections) if sections else "Nothing new this week for this selection.")
         + f"\n\nThe whole issue: {site}/digest/{week}" + (f"?{query}" if query else "")
-        + "\n\nCheck the original notice before you act on any of these. DefenceGate is an information service, not an "
+        + "\n\nCheck the original notice before you act on any of these. DefenceGate Hub is an information service, not an "
         "official source.\n"
         f"You get this mail as a member of {association}. Change it: {site}/app/association\n"
         f"Stop it: {unsubscribe_url}\n")
@@ -216,7 +216,7 @@ def run_digests(conn, now: datetime | None = None) -> dict[str, int]:
             continue
         name = row["display_name"]
         subject, body = render(issue, name, site, f"{site}/unsubscribe?token={row['unsubscribe_token']}")
-        if not mailer.send_mail(row["email_display"], subject, body, sender_name=f"{name} via DefenceGate",
+        if not mailer.send_mail(row["email_display"], subject, body, sender_name=f"{name} via DefenceGate Hub",
                                 headers={"List-Unsubscribe": f"<{site}/unsubscribe?token={row['unsubscribe_token']}>"}):
             result["failed"] += 1
             continue

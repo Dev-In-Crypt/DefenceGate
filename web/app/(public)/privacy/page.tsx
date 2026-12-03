@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Privacy notice',
-  description: 'What personal data DefenceGate processes when you visit the site or use an account, why, for how long, and your rights.',
+  description: 'What personal data DefenceGate Hub processes when you visit the site or use an account, why, for how long, and your rights.',
   path: '/privacy',
   // Not indexed while the imprint has no provider details.
   noindex: true,
@@ -32,7 +32,7 @@ export default async function PrivacyPage() {
       toc
       crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy notice', href: '/privacy' }]}
       title="Privacy notice"
-      lead="Version 1.10, published 15 November 2026 (visit statistics by page address, referring site and country, section 3). It says what happens today and what will apply once sign-in opens. It is updated before anything that changes it goes live."
+      lead="Version 1.11, published 3 December 2026 (the service's name is now DefenceGate Hub; nothing else changed). It says what happens today and what will apply once sign-in opens. It is updated before anything that changes it goes live."
     >
       <Callout title="In short">
         <ClauseList items={[

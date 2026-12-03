@@ -53,7 +53,7 @@ test('contracts ending soon: first 10 free, the list for Pro, the CSV for Team a
   await signIn(context, baseURL, S.consultant);
   await visit(page, '/tenders/ending', WANT);
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByText('Download CSV').click()]);
-  expect(download.suggestedFilename()).toBe('defencegate-contracts-ending-12m-2026-10-12.csv');
+  expect(download.suggestedFilename()).toBe('defencegatehub-contracts-ending-12m-2026-10-12.csv');
   const text = readFileSync((await download.path())!, 'utf8');
   const [header, first, second] = text.replace(/^﻿/, '').split('\r\n');
   expect(header).toContain('contract_end,end_basis');

@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 import plugin from 'tailwindcss/plugin';
 
-/** Every value points at a DefenceGate CSS variable defined in app/globals.css. */
+/** Every value points at a DefenceGate Hub CSS variable defined in app/globals.css. */
 const v = (name: string) => `var(--${name})`;
 
 const DG_COLORS = [

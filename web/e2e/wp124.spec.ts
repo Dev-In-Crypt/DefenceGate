@@ -55,7 +55,7 @@ async function confirmPath(page: Page, to: string): Promise<string> {
   for (let i = 0; i < 50; i += 1) {
     const raw = readdirSync(MAIL_DIR).filter((f) => f.endsWith('.eml')).sort().reverse()
       .map((f) => readFileSync(join(MAIL_DIR, f), 'utf8'))
-      .find((r) => new RegExp(`^To: ${to.replace(/[.+]/g, '\\$&')}$`, 'mi').test(r) && /^Subject: Confirm your DefenceGate account$/mi.test(r));
+      .find((r) => new RegExp(`^To: ${to.replace(/[.+]/g, '\\$&')}$`, 'mi').test(r) && /^Subject: Confirm your DefenceGate Hub account$/mi.test(r));
     const m = raw && plainText(raw).match(/https:\/\/[^\s/]+(\/auth\/verify\?token=[A-Za-z0-9_-]{43})/);
     if (m) return m[1];
     await page.waitForTimeout(200);

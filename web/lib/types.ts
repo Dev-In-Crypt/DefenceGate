@@ -413,7 +413,7 @@ export interface Tender {
   awardedPersons?: number;
   /** WP-95: what the award states and what kind of amount it is. WP-106: on list items and export rows too, with `awardedTo`. WP-103: `setAside`, a figure the notice states that its own estimate contradicts (the kind is then `estimate`). */
   awardValue?: { amount: number; currency: string; kind: ValueKind; setAside?: number | null; /** WP-108: `lots` or `procedure`; absent for the estimate of WP-103 */ setAsideReason?: 'lots' | 'procedure' | null } | null;
-  /** WP-103: whether the notice was read for its winners; false: an award whose winners DefenceGate has not read yet. Absent on older APIs. */
+  /** WP-103: whether the notice was read for its winners; false: an award whose winners DefenceGate Hub has not read yet. Absent on older APIs. */
   winnersRead?: boolean;
   /** WP-106, the notice's own page: the other notices of its procedure (the call of an award, the award of a call), oldest first. */
   stages?: ProcedureStage[];

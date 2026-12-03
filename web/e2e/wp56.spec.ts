@@ -11,7 +11,7 @@ import { visit } from './helpers';
 const isMobile = (w: number | undefined) => (w ?? 1280) < 700;
 
 test('T20a: a national call does not point to a section it does not have', async ({ page }) => {
-  await visit(page, '/funding/13', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/funding/13', { title: /DefenceGate Hub/, h1: /.+/ });
   const block = page.locator('section[aria-labelledby="rules-that-apply"]');
   await expect(block).toContainText('Its conditions are in the official call text.');
   await expect(block).not.toContainText('Can you apply?');
@@ -19,14 +19,14 @@ test('T20a: a national call does not point to a section it does not have', async
 });
 
 test('T20a: where the "Can you apply?" panel exists the pointer is a link to it', async ({ page }) => {
-  await visit(page, '/funding/7', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/funding/7', { title: /DefenceGate Hub/, h1: /.+/ });
   const link = page.locator('section[aria-labelledby="rules-that-apply"]').getByRole('link', { name: /Can you apply/ });
   await expect(link).toHaveAttribute('href', '#can-you-apply-');
   await expect(page.locator('#can-you-apply-')).toHaveCount(1);
 });
 
 test('F-15: the dates of the terms are written like every other date', async ({ page }) => {
-  await visit(page, '/funding/7', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/funding/7', { title: /DefenceGate Hub/, h1: /.+/ });
   const terms = page.locator('section[aria-labelledby="terms"]');
   await expect(terms).toContainText('15 Dec 2026');
   await expect(terms).toContainText('4 Jan 2027 to 11 Jan 2027');
@@ -34,7 +34,7 @@ test('F-15: the dates of the terms are written like every other date', async ({ 
 });
 
 test('T20b and C6: a long source text is whole behind "Show full text", the same sentence is one row', async ({ page }) => {
-  await visit(page, '/funding/8', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/funding/8', { title: /DefenceGate Hub/, h1: /.+/ });
   const who = page.locator('section[aria-labelledby="who-can-apply"]');
   // two rows with the same sentence are one row; the long list is not cut
   await expect(who.locator('dt')).toHaveText(['Eligible countries', 'Other eligibility conditions and applicants']);
@@ -110,10 +110,10 @@ test('M-9, M-10, M-11: the requirement pages show human names and one grouped li
   await expect(page.locator('#main')).not.toContainText('technical appendix');
 });
 
-test('C5: a title fits 60 characters with the site name and a description 160', async ({ page }) => {
+test('C5: a title fits 64 characters with the site name (46 for the page, WP-178) and a description 160', async ({ page }) => {
   for (const path of ['/requirements', '/requirements/edip-elig', '/requirements/aqap2110', '/readiness', '/regulation', '/data/sovereignty', '/alerts']) {
     await page.goto(path);
-    expect((await page.title()).length, `${path} title`).toBeLessThanOrEqual(60);
+    expect((await page.title()).length, `${path} title`).toBeLessThanOrEqual(64);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect((description ?? '').length, `${path} description`).toBeLessThanOrEqual(160);
   }

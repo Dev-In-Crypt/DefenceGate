@@ -14,7 +14,7 @@ const CALL = '/funding/1-edf-2026-additive-manufacturing-spare-parts';
 
 test('home: the owner’s shorter lead; each tile is its question, one line, a big number and one action', async ({ page }) => {
   await firstScreen(page);
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   await expect(page.locator('section[aria-labelledby="hero"] p').first())
     .toHaveText('Defence tenders, EU funding calls, partners and an eligibility check. Free, every fact linked to its source.');
   const tiles = page.locator('[data-tile]');
@@ -76,7 +76,7 @@ test('/funding: a one-line lead, a one-line search hint with the rest behind "Wh
 
 test('a tender page: title, status, deadline, value and buyer on the first screen', async ({ page }) => {
   await firstScreen(page);
-  await visit(page, TENDER, { title: /DefenceGate/, h1: /machined aluminium housings/ });
+  await visit(page, TENDER, { title: /DefenceGate Hub/, h1: /machined aluminium housings/ });
   const h = page.viewportSize()!.height;
   const facts = page.locator('[data-head-facts]');
   await expect(facts).toContainText('Estimated value');
@@ -90,7 +90,7 @@ test('a tender page: title, status, deadline, value and buyer on the first scree
 
 test('a call page: title, status, deadline, budget and funder on the first screen', async ({ page }) => {
   await firstScreen(page);
-  await visit(page, CALL, { title: /DefenceGate/, h1: 'Additive manufacturing of certified spare parts' });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: 'Additive manufacturing of certified spare parts' });
   const facts = page.locator('[data-head-facts]');
   for (const t of ['Deadline', /budget/i, 'European Commission · European Defence Fund', 'in 45 days']) await expect(facts).toContainText(t);
   // WP-173 (F03): the budget cell says whose budget it is ("Topic budget", "Call budget, all topics"), hence /budget/i

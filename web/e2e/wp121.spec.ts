@@ -6,7 +6,7 @@ import { visit } from './helpers';
  * D:/DEFENCEGATE TESTS/verify-oct25/site/problems.csv and personas/problems.csv. The demo build pins "now" (NEXT_PUBLIC_DG_NOW).
  */
 
-const HOME = { title: /DefenceGate/, h1: 'Win, partner, qualify.' };
+const HOME = { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' };
 const NOW = Date.parse(process.env.NEXT_PUBLIC_DG_NOW ?? new Date().toISOString());
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
 const DAY = 86_400_000;
@@ -287,7 +287,7 @@ test('14: the search never says "See all at least"', async ({ page }) => {
 test('15: the market page says how to cite its figures, next to their date', async ({ page }) => {
   await visit(page, '/market', { title: /Market overview/, h1: 'Market overview' });
   const cite = page.locator('[data-cite]');
-  await expect(cite).toContainText(/^How to cite: DefenceGate \(https?:\/\/[^)]+\/market\), from .+, figures as of \d{1,2} \w{3} \d{4}, \d{2}:\d{2} UTC\. Terms of use, 12$/);
+  await expect(cite).toContainText(/^How to cite: DefenceGate Hub \(https?:\/\/[^)]+\/market\), from .+, figures as of \d{1,2} \w{3} \d{4}, \d{2}:\d{2} UTC\. Terms of use, 12$/);
   await expect(cite.getByRole('link', { name: 'Terms of use, 12' })).toHaveAttribute('href', '/terms#c12');
   const asOf = await page.locator('.facts-grid time').last().innerText();
   await expect(cite).toContainText(asOf);

@@ -108,7 +108,7 @@ test('a call page: the blocks are centred, the index is a card with an inset, th
   test.skip(isMobile(page), 'the widths are desktop widths; the phone has its own test below');
   for (const width of [1280, 1333, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    await visit(page, CALL, { title: /DefenceGate/, h1: /.+/ });
+    await visit(page, CALL, { title: /DefenceGate Hub/, h1: /.+/ });
     const m = await page.evaluate(() => {
       const r = (el: Element | null) => { const b = el!.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom }; };
       const bar = document.querySelector('header > div')!;
@@ -129,7 +129,7 @@ test('a call page: the blocks are centred, the index is a card with an inset, th
 test('a call and a tender page on a phone: the deadline block has 16 px of card around it', async ({ page }) => {
   test.skip(!isMobile(page), 'the phone layout');
   for (const path of [CALL, TENDER]) {
-    await visit(page, path, { title: /DefenceGate/, h1: /.+/ });
+    await visit(page, path, { title: /DefenceGate Hub/, h1: /.+/ });
     const m = await page.evaluate(() => {
       const badge = document.querySelector('.d-top [data-deadline]')!.getBoundingClientRect();
       const card = document.querySelector('.d-top')!.getBoundingClientRect();
@@ -167,7 +167,7 @@ test('the profile funding tab does not scroll the page sideways (a hidden table 
 // search, side by side and as tall as each other.
 test('home: the tasks stand under the lead and the search, three tiles in one row, as tall as each other', async ({ page }) => {
   test.skip(isMobile(page), 'one column on a phone');
-  await visit(page, '/', { title: /DefenceGate/, h1: /Win, partner, qualify\./ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /Win, partner, qualify\./ });
   const m = await page.evaluate(() => {
     const hero = document.querySelector('section[aria-labelledby="hero"]')!;
     const lead = hero.querySelector('p')!.getBoundingClientRect();

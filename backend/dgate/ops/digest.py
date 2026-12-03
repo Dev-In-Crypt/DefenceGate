@@ -133,12 +133,12 @@ def run_digests(conn) -> dict[str, int]:
             # drops `token` from its logs (infra/caddy/Caddyfile)
             stop = f"{site}/unsubscribe?kind=alerts&token={searches[0]['alerts_stop_token']}"
             body = (
-                "New for your saved searches on DefenceGate\n\n" + "\n\n".join(sections) +
-                "\n\nCheck the original notice before you act on any of these. DefenceGate is "
+                "New for your saved searches on DefenceGate Hub\n\n" + "\n\n".join(sections) +
+                "\n\nCheck the original notice before you act on any of these. DefenceGate Hub is "
                 "an information service, not an official source.\n"
                 f"Change these alerts: {site}/app/searches\n"
                 f"Stop all these alerts: {stop}\n")
-            subject = f"DefenceGate: {total} new for your saved searches"
+            subject = f"DefenceGate Hub: {total} new for your saved searches"
             if not mailer.send_mail(searches[0]["email_display"], subject, body,
                                     headers={"List-Unsubscribe": f"<{stop}>"}):
                 result["failed"] += 1

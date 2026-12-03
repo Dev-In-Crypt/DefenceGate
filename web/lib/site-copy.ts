@@ -1,7 +1,7 @@
 import { Building2, GitCompare, Layers, Link2, SearchCheck, ShieldCheck } from 'lucide-react';
 
 /**
- * The texts of "Why DefenceGate", "How it works" and the questions (WP-117: they moved from the home page to /about, unchanged; the
+ * The texts of "Why DefenceGate Hub", "How it works" and the questions (WP-117: they moved from the home page to /about, unchanged; the
  * home page keeps four of the questions). One module, so both pages read the same words.
  */
 export const benefits = (names: string) => [
@@ -26,7 +26,7 @@ const ACCOUNT_ANSWER_OPEN = 'Not to browse. An account, with your e-mail address
 /** Every question, in the order /about shows them. The account answer follows whether sign-in is open. */
 export function faqItems(portals: { count: string; names: string }, accountsOpen: boolean): QA[] {
   return [
-    { q: 'What is DefenceGate?', a: 'An independent information service that collects publicly published defence and dual-use procurement notices and funding calls, shows them in one directory, and keeps a version history of the changes it observes.' },
+    { q: 'What is DefenceGate Hub?', a: 'An independent information service that collects publicly published defence and dual-use procurement notices and funding calls, shows them in one directory, and keeps a version history of the changes it observes.' },
     { q: 'Is it an official source?', a: 'No. We are not affiliated with the EU, TED or any government. Every record links to the original publication, which is the authoritative text.' },
     { q: 'Where does the data come from?', a: `From TED, the national tender portals and feeds of ${portals.names}, and public funding portals. The source status page lists each one with its licence, when it last ran and the known gaps.` },
     { q: 'How current is it?', a: 'Tender sources and funding portals are collected daily (the EU research datasets monthly), not in real time. The status page shows the last run per source. Always confirm deadlines in the original notice.' },

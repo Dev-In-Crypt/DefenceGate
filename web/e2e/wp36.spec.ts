@@ -41,7 +41,7 @@ test('a call page names its regime, lists conditions with their source, and says
   await visit(page, '/funding?status=all&programme=EDF', { title: /funding/i, h1: /funding/i });
   const href = await page.locator('a[href^="/funding/"]:not([href*="export"])').first().getAttribute('href');
   expect(href, 'an EDF call link on /funding').toMatch(/^\/funding\/\d+/);
-  await visit(page, href!, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href!, { title: /DefenceGate Hub/, h1: /.+/ });
   const block = page.locator('section[aria-labelledby="rules-that-apply"]');
   await expect(block.getByRole('heading', { name: 'Rules that apply', exact: true })).toBeVisible();
   await expect(block.getByText(/This call falls under/)).toBeVisible();

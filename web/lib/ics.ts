@@ -114,10 +114,10 @@ export function buildIcs(entries: CalendarEntry[], at: Date = new Date(), opts: 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//DefenceGate//Deadline calendar//EN',
+    'PRODID:-//DefenceGate Hub//Deadline calendar//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${icsText(opts.name ?? 'DefenceGate deadlines', SUMMARY_MAX)}`,
+    `X-WR-CALNAME:${icsText(opts.name ?? 'DefenceGate Hub deadlines', SUMMARY_MAX)}`,
     `X-WR-CALDESC:${icsText(`${opts.about ?? 'Deadlines of open defence tenders and funding calls, and the opening days of calls that have not opened, in UTC.'} The original notice is authoritative.${note ? ` ${note}` : ''}`, DESCRIPTION_MAX)}`,
     ...entries.slice(0, ICS_MAX_EVENTS).flatMap((e) => event(e, dtstamp)),
     'END:VCALENDAR',

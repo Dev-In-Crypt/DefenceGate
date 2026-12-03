@@ -12,7 +12,7 @@ import { SignInForm } from '@/components/account/signin-form';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = buildMetadata({
   title: 'Sign in',
-  description: 'Sign in to DefenceGate with your e-mail address and password, to save searches, follow buyers and keep a shortlist.',
+  description: 'Sign in to DefenceGate Hub with your e-mail address and password, to save searches, follow buyers and keep a shortlist.',
   path: '/signin',
   noindex: true,
 });

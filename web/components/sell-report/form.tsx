@@ -104,7 +104,7 @@ export function SellReportForm({ kept }: { kept: SellForm | null }) {
       <Radios legend="Will you need access to classified information in a contract?" name="classified" value={s.classified} options={[...YES_NO_UNSURE]} onChange={(v) => set('classified', v)} />
       <Radios legend="Does your product contain US-origin parts, software or technology?" name="us" value={s.usComponents} options={[...YES_NO_UNSURE]} onChange={(v) => set('usComponents', v)} />
       <div className="flex flex-col gap-2 rounded-md border border-line p-4" data-sr-consent>
-        <Choice label="Keep these answers on DefenceGate's server for my next report" checked={s.consent} onChange={(e) => set('consent', e.target.checked)}
+        <Choice label="Keep these answers on DefenceGate Hub's server for my next report" checked={s.consent} onChange={(e) => set('consent', e.target.checked)}
           hint="Unticked (the default), the answers are used for this report only: sent to make it, kept in no log and no database, and lost when you leave this page. Ticked, they are kept with your account until you delete them here or delete the account." />
         {kept && (
           <div><Button type="button" variant="secondary" onClick={() => { void forgetForm().then(() => { set('consent', false); }); }}>Delete the answers kept on the server</Button></div>

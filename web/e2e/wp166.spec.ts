@@ -10,7 +10,7 @@ import { visit } from './helpers';
  * Screenshots go to WP166_SHOTS when it is set (the self-check).
  */
 const SHOTS = process.env.WP166_SHOTS;
-const HOME = { title: /DefenceGate/, h1: 'Win, partner, qualify.' } as const;
+const HOME = { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' } as const;
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
 
 async function shot(page: Page, name: string, full = true) {
@@ -127,7 +127,7 @@ test('partner suggestions: past roles per organisation, Ukrainian ones marked, a
   });
   await page.goto('/funding?programme=EDF&status=all');
   const href = await page.locator('a[href^="/funding/"]:not([href*="export"])').first().getAttribute('href');
-  await visit(page, href!, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href!, { title: /DefenceGate Hub/, h1: /.+/ });
   await page.getByRole('button', { name: 'Show organisations from earlier projects' }).click();
   const alpha = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: 'Alpha SA' }) });
   await expect(alpha.locator('[data-past-roles]')).toHaveText('Past roles, all its projects: coordinator in 3 projects, participant in 9, third party in 1.');

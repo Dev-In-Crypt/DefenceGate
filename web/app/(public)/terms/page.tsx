@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
   title: 'Terms of use',
-  description: 'The terms on which DefenceGate is provided: what the service is, that the original source is authoritative, acceptable use, corrections and removal, and limits of liability.',
+  description: 'The terms on which DefenceGate Hub is provided: what the service is, that the original source is authoritative, acceptable use, corrections and removal, and limits of liability.',
   path: '/terms',
   // Not indexed while the imprint has no provider details.
   noindex: true,
@@ -22,11 +22,11 @@ export default function TermsPage() {
       toc
       crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms of use', href: '/terms' }]}
       title="Terms of use"
-      lead="Version 2.2, published 26 October 2026. The numbered terms below are the binding text. They replace version 2.1 of 24 October 2026 (term 14 now describes accounts with an e-mail address and a password, and term 20 the contact details still held in our private archive); earlier versions are kept and available on request."
+      lead="Version 2.3, published 3 December 2026. The numbered terms below are the binding text. They replace version 2.2 of 26 October 2026 (the service's name is now DefenceGate Hub; nothing else changed); earlier versions are kept and available on request."
     >
       <ClauseGroup>
       <Clause n={1} title="Who provides the service and what applies">
-        <p className={P}>DefenceGate is provided by the operator identified in the <Link href="/imprint" className="font-semibold">imprint</Link> (“we”, “us”). These terms govern your use of the website and of any account (“the service”). The data endpoints that serve this site are not a supported programming interface and may change or be withdrawn without notice; term 13 applies to automated use.</p>
+        <p className={P}>DefenceGate Hub is provided by the operator identified in the <Link href="/imprint" className="font-semibold">imprint</Link> (“we”, “us”). These terms govern your use of the website and of any account (“the service”). The data endpoints that serve this site are not a supported programming interface and may change or be withdrawn without notice; term 13 applies to automated use.</p>
         <p className={P}>By using the service you accept these terms. If you do not accept them, do not use the service. These terms do not create rights for anyone who is not a party to them, and they do not limit the rights of people whose personal data we process (term 20).</p>
       </Clause>
 
@@ -46,11 +46,11 @@ export default function TermsPage() {
         <p className={P}>You must check the original before you rely on any date, value, scope, condition or requirement.</p>
       </Clause>
 
-      <Clause n={5} title="Source data and DefenceGate data">
+      <Clause n={5} title="Source data and DefenceGate Hub data">
         <p className={P}>We distinguish two kinds of content.</p>
         <ClauseList items={[
           <><strong>Source data</strong> is what a source published: its text, dates, values, codes and names. We did not create it. We do not verify it, and we are not responsible for its accuracy, completeness, lawfulness or timeliness, or for the way the source publishes or withdraws it. A record that is missing, duplicated or late because of the source is not an error of ours for which we accept responsibility to you.</>,
-          <><strong>DefenceGate data</strong> is what we add: selection, normalisation of fields and names, classifications and labels, links between sources, version history, the text we wrote and the design. It is produced by automated rules and can be wrong. Term 6 and term 17 apply to it.</>,
+          <><strong>DefenceGate Hub data</strong> is what we add: selection, normalisation of fields and names, classifications and labels, links between sources, version history, the text we wrote and the design. It is produced by automated rules and can be wrong. Term 6 and term 17 apply to it.</>,
         ]} />
         <p className={P}>The absence of a notice or call from the service is not evidence that it does not exist or that it has closed.</p>
       </Clause>
@@ -82,12 +82,12 @@ export default function TermsPage() {
 
       <Clause n={11} title="Source licences and attribution">
         <p className={P}>The notices and calls shown come from public sources under their own licences and conditions. The licence and the required attribution of each source are stated on the <Link href="/data" className="font-semibold">source status page</Link>. Rights in the original notices remain with their publishers.</p>
-        <p className={P}>If you reuse source content you must comply with the conditions of that source, which usually include crediting the source, not distorting the meaning and indicating changes. Where you publish material taken from DefenceGate, credit DefenceGate and the original source and do not present the material as official or as endorsed by anyone.</p>
+        <p className={P}>If you reuse source content you must comply with the conditions of that source, which usually include crediting the source, not distorting the meaning and indicating changes. Where you publish material taken from DefenceGate Hub, credit DefenceGate Hub and the original source and do not present the material as official or as endorsed by anyone.</p>
       </Clause>
 
       <Clause n={12} title="Our rights">
         <p className={P}>We, or our licensors, hold the rights in what we add: the selection and arrangement of the records, the normalisation, the classification and labels, the version archive, the text we wrote, the design and the software, including any database right that arises in the compilation. We do not claim any right in the source data as published by its source, and nothing in these terms restricts what a source’s own licence lets you do with a notice you take from that source.</p>
-        <p className={P}>We grant you a limited, non-exclusive, non-transferable and revocable right to use the service and to use extracts for your own internal business purposes. You may also quote individual figures, notices and short extracts in publications, in the press and in research, if you name DefenceGate, the original source and the date. This does not permit bulk copying or resale of the database. Nothing in these terms restricts what the law allows a lawful user to do.</p>
+        <p className={P}>We grant you a limited, non-exclusive, non-transferable and revocable right to use the service and to use extracts for your own internal business purposes. You may also quote individual figures, notices and short extracts in publications, in the press and in research, if you name DefenceGate Hub, the original source and the date. This does not permit bulk copying or resale of the database. Nothing in these terms restricts what the law allows a lawful user to do.</p>
       </Clause>
 
       <Clause n={13} title="Acceptable use">
@@ -96,7 +96,7 @@ export default function TermsPage() {
           'access the service by automated means (crawlers, scrapers, scripts, bots, agents or bulk download) except the CSV export, the calendar feed and the Atom feeds the site offers, used within their limits, search-engine indexing that respects our robots file, or as we have agreed in writing, or exceed the rate limits we apply;',
           'use the service or any part of our compilation to train, fine-tune, evaluate or feed an artificial-intelligence or machine-learning system, or to supply a retrieval or chat tool with it, without our written agreement;',
           'circumvent a limit, access control or security measure, or probe the service for weaknesses;',
-          'extract or re-use a substantial part of DefenceGate data to build, feed or operate a competing or redistributed database or service, or resell or sublicense it. This does not restrict what you may do with source data that you take from the source itself;',
+          'extract or re-use a substantial part of DefenceGate Hub data to build, feed or operate a competing or redistributed database or service, or resell or sublicense it. This does not restrict what you may do with source data that you take from the source itself;',
           'overload the service or disrupt its operation;',
           'present the service or its content as official, or as endorsed by a source, authority or institution;',
           'use the service for unlawful purposes, including to breach export-control or sanctions rules, or to identify or contact individuals unlawfully;',

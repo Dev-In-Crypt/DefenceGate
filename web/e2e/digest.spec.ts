@@ -118,7 +118,7 @@ test('a call that has cascade funding says so on its page, with the sentence it 
   await visit(page, '/funding?status=all&cascade=true', { title: /funding/i, h1: /funding/i });
   const href = await page.locator('a[href^="/funding/"]:not([href*="export"])').first().getAttribute('href');
   test.skip(!href, 'no call with cascade funding on this site');
-  await visit(page, href!, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href!, { title: /DefenceGate Hub/, h1: /.+/ });
   // WP-88: the panel is named by its plain term (the glossary's "cascade funding")
   await expect(page.getByRole('heading', { name: 'Cascade funding', exact: true })).toBeVisible();
   await expect(page.getByText('This call has cascade funding')).toBeVisible();
@@ -150,5 +150,5 @@ test('the calendar file: dates are ascending, openings are all-day, a call with 
     if (/SUMMARY:Cut-off:/.test(e)) expect(e).toContain('several cut-offs');
   }
   expect([...starts].sort(), 'events are in date order').toEqual(starts);
-  expect(body).toContain('X-WR-CALNAME:DefenceGate deadlines');
+  expect(body).toContain('X-WR-CALNAME:DefenceGate Hub deadlines');
 });

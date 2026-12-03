@@ -30,7 +30,7 @@ def _users(conn) -> int:
 
 def test_an_account_signs_in_only_once_its_address_is_confirmed(client, sent, conn):
     assert register(client).status_code == 202
-    assert sent[-1]["subject"] == "Confirm your DefenceGate account" and sent[-1]["to"] == "ann@example.com"
+    assert sent[-1]["subject"] == "Confirm your DefenceGate Hub account" and sent[-1]["to"] == "ann@example.com"
     row = conn.execute("SELECT email_verified_at, terms_version FROM app_user").fetchone()
     assert row["email_verified_at"] is None and row["terms_version"] == accounts.TERMS_VERSION
     r = login(client)
@@ -52,7 +52,7 @@ def test_registering_an_address_that_has_an_account_answers_the_same_and_changes
     assert (again.status_code, again.text) == (fresh.status_code, fresh.text) == (202, '{"ok":true}')
     assert len(hashed) == 2                                  # the same work on both paths
     already = [m for m in sent if m["to"] == "ann@example.com"][-1]
-    assert already["subject"] == "You already have a DefenceGate account"
+    assert already["subject"] == "You already have a DefenceGate Hub account"
     assert "token=" not in already["body"] and "https://site.test/reset" in already["body"]
     assert login(client).status_code == 200                  # the password did not change
     assert login(client, password=NEW_PW).status_code == 401
@@ -152,7 +152,7 @@ def test_a_reset_for_an_unknown_address_answers_the_same_and_sends_nothing(clien
                           headers={"X-DG-Client-IP": "198.51.100.52"})
     assert (known.status_code, known.text) == (unknown.status_code, unknown.text) == (202, '{"ok":true}')
     assert len(sent) == before + 1 and sent[-1]["to"] == "ann@example.com"   # the stored spelling
-    assert sent[-1]["subject"] == "Set a new DefenceGate password"
+    assert sent[-1]["subject"] == "Set a new DefenceGate Hub password"
 
 
 def test_a_reset_link_works_once_for_an_hour_and_ends_every_session(client, sent, conn):
@@ -228,7 +228,7 @@ def test_changing_the_password_needs_the_current_one_and_ends_the_other_sessions
     assert ok.status_code == 200
     assert client.get("/v1/account/me", headers=H(here)).status_code == 200
     assert client.get("/v1/account/me", headers=H(other)).status_code == 401
-    assert sent[-1]["subject"] == "Your DefenceGate password was changed"
+    assert sent[-1]["subject"] == "Your DefenceGate Hub password was changed"
     assert login(client, password=NEW_PW).status_code == 200
 
 

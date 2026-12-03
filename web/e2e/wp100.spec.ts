@@ -13,7 +13,7 @@ const TENDER = '/tenders/1-framework-agreement-machined-aluminium-housings';
 const isMobile = (w: number | undefined) => (w ?? 1280) < 768;
 
 test('a tender page on a phone: the deadline and "View original" are on the first screen', async ({ page }) => {
-  await visit(page, TENDER, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, TENDER, { title: /DefenceGate Hub/, h1: /.+/ });
   const vw = page.viewportSize();
   const first = page.locator('[data-phone-first]');
   if (!isMobile(vw?.width)) {
@@ -31,7 +31,7 @@ test('a tender page on a phone: the deadline and "View original" are on the firs
 });
 
 test('a buyer page lists its open tenders before its profile tables', async ({ page }) => {
-  await visit(page, '/buyers/1-demo-armaments-agency', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/buyers/1-demo-armaments-agency', { title: /DefenceGate Hub/, h1: /.+/ });
   const open = await page.locator('#open-tenders').boundingBox();
   const profile = page.locator('#buyer-profile');
   if (await profile.count()) expect(open!.y).toBeLessThan((await profile.boundingBox())!.y);
@@ -39,10 +39,10 @@ test('a buyer page lists its open tenders before its profile tables', async ({ p
 
 test('the change feed is named after its search, paged, and says how many there are', async ({ request }) => {
   const plain = await (await request.get('/changes.atom')).text();
-  expect(plain).toContain('<title>DefenceGate: what changed</title>');
+  expect(plain).toContain('<title>DefenceGate Hub: what changed</title>');
   const res = await request.get('/changes.atom?q=radar&country=DE,PL');
   expect(res.status()).toBe(200);
-  expect(await res.text()).toContain('<title>DefenceGate: radar, DE+PL</title>');
+  expect(await res.text()).toContain('<title>DefenceGate Hub: radar, DE+PL</title>');
   // a page past the last one is a 404 that says how many there are, never an empty feed
   const far = await request.get('/changes.atom?page=40');
   expect(far.status()).toBe(404);
@@ -51,7 +51,7 @@ test('the change feed is named after its search, paged, and says how many there 
 
 test('the calendar file is named after its search', async ({ request }) => {
   const body = await (await request.get('/calendar.ics?kind=tenders&country=DE,PL&q=radar')).text();
-  expect(body).toContain('X-WR-CALNAME:DefenceGate tender deadlines: radar\\, DE+PL');
+  expect(body).toContain('X-WR-CALNAME:DefenceGate Hub tender deadlines: radar\\, DE+PL');
 });
 
 test('the tenders CSV: the list order, a value kind on every valued row, a publication range, a cursor, and its cap said', async ({ request }) => {

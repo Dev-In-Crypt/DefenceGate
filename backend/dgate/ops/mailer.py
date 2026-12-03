@@ -37,7 +37,7 @@ TIMEOUT_SECONDS = 15
 CHECK_TIMEOUT_SECONDS = 5      # the health check runs on a request path: short
 CHECK_OK_SECONDS = 600         # a passed check is trusted this long, a failed one is retried after
 CHECK_FAILED_SECONDS = 60
-SENDER_NAME = "DefenceGate"
+SENDER_NAME = "DefenceGate Hub"
 
 _check_lock = threading.Lock()
 _check: dict[str, object] = {"key": None, "ok": False, "at": 0.0}

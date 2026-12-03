@@ -52,8 +52,8 @@ async function build(request: Request): Promise<Response> {
     if (call === REMOVED || !call) return refuse(404, 'No such call.');
     const entries = callEntries(call, now());
     if (entries.length === 0) return refuse(404, 'This call has no date to come (it has closed, or the source states none).');
-    return calendar(buildIcs(entries, hour, { name: call.title, about: 'The dates of one funding call on DefenceGate, in UTC.' }),
-      `defencegate-call-${call.id}.ics`, 'attachment');
+    return calendar(buildIcs(entries, hour, { name: call.title, about: 'The dates of one funding call on DefenceGate Hub, in UTC.' }),
+      `defencegatehub-call-${call.id}.ics`, 'attachment');
   }
 
   const { page: _p, view: _v, ...rest } = sp;
@@ -66,7 +66,7 @@ async function build(request: Request): Promise<Response> {
   const cut = data.total > 500 ? ` It holds the first 500 calls of ${data.total} for each status; narrow the filters for the rest.` : '';
   const undated = data.undated > 0 ? ` ${data.undated} ${data.undated === 1 ? 'call of this search states no deadline (or no date to come) and is' : 'calls of this search state no deadline (or no date to come) and are'} not in it; the funding list has ${data.undated === 1 ? 'it' : 'them'}.` : '';
   return calendar(buildIcs(data.entries, hour, {
-    name: 'DefenceGate funding search',
-    about: `Funding calls of one search on DefenceGate (${describeCallFilters(f).join(', ')}): deadlines, and the opening days of calls that have not opened, in UTC.${cut}${undated}`,
-  }), 'defencegate-funding-search.ics', 'inline', data.entries.length);
+    name: 'DefenceGate Hub funding search',
+    about: `Funding calls of one search on DefenceGate Hub (${describeCallFilters(f).join(', ')}): deadlines, and the opening days of calls that have not opened, in UTC.${cut}${undated}`,
+  }), 'defencegatehub-funding-search.ics', 'inline', data.entries.length);
 }

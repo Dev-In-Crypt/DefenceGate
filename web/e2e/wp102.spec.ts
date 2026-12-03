@@ -37,7 +37,7 @@ test('the "Check your company" box gives the saved profile\'s one verdict, with 
   await quiet(page, (ids) => ({ status: 200, body: { items: Object.fromEntries(ids.map((i) => [i, { state: 'read', basis: 'call_document', programme: 'EDF',
     topic: 'EDF-EDIP-P-2027-FNLC-CPA-AMDS', facts: { eligible_countries: { value: 'Legal entities established in EU Member States', note: null, quote: 'Applicants must be established in an EU Member State.', scope: 'call_document' } } }])) } }));
   await save(page);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   await expect(page.locator('[data-apply-summary] [data-profile-verdict]')).toHaveAttribute('data-profile-verdict', 'no');
   const results = page.locator('section[aria-labelledby="can-you-apply-"] [aria-live="polite"]').first();
   await expect(results).toContainText('The document appears to exclude you');
@@ -54,7 +54,7 @@ test('the "Check your company" box gives the saved profile\'s one verdict, with 
 test('a failed look-up of the call\'s rules is not "Rules not read"', async ({ page }) => {
   await quiet(page, () => ({ status: 429, body: { detail: 'Too many requests' } }));
   await save(page);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const verdict = page.locator('[data-apply-summary] [data-profile-verdict]');
   await expect(verdict).toHaveAttribute('data-profile-verdict', 'failed');
   await expect(verdict).toContainText('could not be compared with this call just now');

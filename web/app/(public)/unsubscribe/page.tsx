@@ -15,7 +15,7 @@ type Props = { searchParams: Promise<{ token?: string | string[]; kind?: string 
 const COPY = {
   digest: {
     title: 'Stop the weekly digest',
-    ask: 'Stop the weekly digest your association sends you through DefenceGate? Nothing else changes.',
+    ask: 'Stop the weekly digest your association sends you through DefenceGate Hub? Nothing else changes.',
     button: 'Stop the digest',
     done: 'Done: the weekly digest is not sent to you any more. To have it again, sign in and choose it under',
     where: { href: '/app/association', label: 'Association' },

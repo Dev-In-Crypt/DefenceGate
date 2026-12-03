@@ -1,4 +1,4 @@
-# DefenceGate web
+# DefenceGate Hub web
 
 Next.js 15 (App Router) · TypeScript strict · Tailwind CSS 3.4 · shadcn/ui conventions · lucide-react.
 
@@ -14,7 +14,7 @@ Status: **styleguide, landing, /funding, /funding/[slug], /tenders, /tenders/[sl
 ```
 app/
   layout.tsx              fonts (next/font Manrope + DM Mono), theme pre-paint script, base metadata
-  globals.css             DefenceGate tokens as CSS variables (light :root, dark [data-theme="dark"])
+  globals.css             DefenceGate Hub tokens as CSS variables (light :root, dark [data-theme="dark"])
   icon.svg                favicon (from brand/favicon.svg)
   robots.ts / sitemap.ts  sitemap lists the indexable static pages and the real call, tender and buyer slugs
   (public)/               server-rendered, indexable

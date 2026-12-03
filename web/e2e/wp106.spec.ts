@@ -28,7 +28,7 @@ async function pdfPages(page: Page): Promise<number> {
 }
 
 test('a tender page says who may bid by its legal basis and links who wins under its code', async ({ page }) => {
-  await visit(page, TENDER, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, TENDER, { title: /DefenceGate Hub/, h1: /.+/ });
   const box = page.locator('[data-who-may-bid]');
   await expect(box).toContainText('Directive 2009/81/EC');
   await expect(box).toContainText('recital 18');
@@ -56,7 +56,7 @@ test('the tenders list orders by value and by code, and All has its own default'
 test('on a phone the tenders list is no wider than the screen, and its CSV comes before the results', async ({ page }) => {
   test.skip(!isMobile(page), 'phone only');
   for (const url of ['/tenders', '/tenders?status=all', TENDER]) {
-    await visit(page, url, { title: /DefenceGate|tenders/i, h1: /.+/ });
+    await visit(page, url, { title: /DefenceGate Hub|tenders/i, h1: /.+/ });
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(wide, url).toBeLessThanOrEqual(page.viewportSize()!.width);
   }
@@ -118,7 +118,7 @@ test('the change list offers the archive’s weeks as its period, and only the l
   await expect(period).toHaveCount(1);
   await expect(period.locator('option').first()).toHaveText('The last 14 days');
   expect(await period.locator('option').count()).toBeGreaterThanOrEqual(2);
-  await expect(page.getByText('First collected by DefenceGate on this day.', { exact: true }).locator('visible=true')).toHaveCount(0);
+  await expect(page.getByText('First collected by DefenceGate Hub on this day.', { exact: true }).locator('visible=true')).toHaveCount(0);
 });
 
 test('a funding call prints without forms, buttons or menus, on at most two pages', async ({ page }, info) => {

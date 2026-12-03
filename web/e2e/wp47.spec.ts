@@ -14,7 +14,7 @@ const TENDER = '/tenders/1-framework-agreement-machined-aluminium-housings';
 
 test('a call page puts its key facts and deadline in a side column and the index at its left, from 1280 px', async ({ page }) => {
   test.skip(isMobile(page), 'one column on a phone');
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const box = await page.evaluate(() => {
     const rect = (sel: string) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, w: r.width, h: r.height }; };
     const nav = document.querySelector('.d-nav');
@@ -31,7 +31,7 @@ test('a call page puts its key facts and deadline in a side column and the index
 
 test('the index of a call page stays on screen while the page scrolls', async ({ page }) => {
   test.skip(isMobile(page), 'a phone has the index at the top of the page');
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const nav = page.getByRole('navigation', { name: 'On this page' });
   await page.evaluate(() => window.scrollTo(0, 1600));
   await expect(nav).toBeInViewport();
@@ -39,14 +39,14 @@ test('the index of a call page stays on screen while the page scrolls', async ({
 
 test('a call page on a phone is one column: deadline, index, facts, then the panels', async ({ page }) => {
   test.skip(!isMobile(page), 'desktop has a side column');
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const tops = await page.evaluate(() => ['.d-top', '.d-nav', '.d-facts', '.d-main'].map((s) => document.querySelector(s)?.getBoundingClientRect().top ?? -1));
   expect(tops.every((t) => t >= 0)).toBe(true);
   expect([...tops].sort((a, b) => a - b)).toEqual(tops);
 });
 
 test('a tender page has the same side column, and its related notices are a list, not three squeezed columns', async ({ page }) => {
-  await visit(page, TENDER, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, TENDER, { title: /DefenceGate Hub/, h1: /.+/ });
   const g = await page.evaluate(() => {
     const main = document.querySelector('.d-main')!.getBoundingClientRect();
     const facts = document.querySelector('.d-facts')!.getBoundingClientRect();
@@ -73,7 +73,7 @@ test('a tender card is short, and the classification line is said once above the
 });
 
 test('a buyer page says how notices are classified once, not on each of its cards', async ({ page }) => {
-  await visit(page, '/buyers/1-demo-armaments-agency', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/buyers/1-demo-armaments-agency', { title: /DefenceGate Hub/, h1: /.+/ });
   expect(await page.getByText(/^Listed by our automatic rules/).count()).toBe(1);
 });
 

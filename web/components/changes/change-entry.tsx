@@ -10,9 +10,9 @@ import { StatusPill, Tag } from '../dg/tag';
 import { describeChange } from '../dg/version-timeline';
 
 /** The sentence a "new" entry carries. The list says it once, in the legend; each entry keeps it for a screen reader. */
-export const FIRST_COLLECTED = 'First collected by DefenceGate on this day.';
+export const FIRST_COLLECTED = 'First collected by DefenceGate Hub on this day.';
 /** WP-95: the same for a new award notice (a result, not a call). */
-export const FIRST_COLLECTED_AWARD = 'An award notice, first collected by DefenceGate on this day.';
+export const FIRST_COLLECTED_AWARD = 'An award notice, first collected by DefenceGate Hub on this day.';
 
 /**
  * One change: a notice that is new, or that was amended, on one day. The lines under the title say what moved

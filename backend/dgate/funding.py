@@ -334,7 +334,7 @@ class FundingCallDetail(FundingCall):
     # The regime the call is under and its headline conditions, with the source of each (dgate/rules_apply.py).
     rulesApply: dict[str, Any] | None = None
     # WP-132: the scope rule no longer takes the call (WP-109, `call.out_of_scope`): left out of the lists and the sitemap; its page
-    # says it is outside DefenceGate's scope and is not indexed.
+    # says it is outside DefenceGate Hub's scope and is not indexed.
     outOfScope: bool = False
     # WP-173 (QA C-1, C-9): every deadline the portal lists for the topic, earliest first, where it lists more than one: the stages of a
     # two-stage call, the cut-offs of a multiple cut-off call (its `deadlineModel`, `deadlineModel` below). Days (YYYY-MM-DD, as the

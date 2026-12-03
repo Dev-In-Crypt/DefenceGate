@@ -213,7 +213,7 @@ def test_the_digest_goes_once_a_week_to_members_who_opted_in_under_the_associati
     _opt_in(client, cluster, conn, "bob")
     assert associations.run_digests(conn, now=NOW)["mails"] == 1
     (mail,) = outbox
-    assert mail["to"] == "bob@example.com" and mail["sender"] == "Cluster X via DefenceGate"
+    assert mail["to"] == "bob@example.com" and mail["sender"] == "Cluster X via DefenceGate Hub"
     assert mail["subject"] == f"Cluster X: weekly defence digest, {WEEK}" and mail["body"].startswith("Cluster X: ")
     token = re.search(r"/unsubscribe\?token=([0-9a-f]{64})", mail["body"]).group(1)
     assert mail["headers"]["List-Unsubscribe"] == f"<https://site.test/unsubscribe?token={token}>"

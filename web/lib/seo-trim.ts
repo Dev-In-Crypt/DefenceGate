@@ -1,10 +1,13 @@
 /**
  * Title and description limits of the metadata helper (WP-56, UX audit C5). A title is shown with the site template
- * ("%s · DefenceGate", 14 characters) and search results show about 60 characters of it; a description about 160. A longer text is
+ * ("%s · DefenceGate Hub", 18 characters) and search results show about 60 characters of it; a description about 160. A longer text is
  * cut at a word, never inside one, and ends in an ellipsis; one that fits is unchanged.
+ * WP-178: the page's own part keeps the 46 characters it had under the name "DefenceGate" (suffix 14). Counting the 4 characters of
+ * " Hub" would cut the home page, pricing and more ("Defence and dual-use tenders…"); a search result that runs short cuts the end,
+ * the site's name, which it shows beside the result anyway. A full title is at most 64 characters.
  */
-export const TITLE_TEMPLATE_SUFFIX = ' · DefenceGate';
-export const TITLE_MAX = 60 - TITLE_TEMPLATE_SUFFIX.length;
+export const TITLE_TEMPLATE_SUFFIX = ' · DefenceGate Hub';
+export const TITLE_MAX = 60 - (TITLE_TEMPLATE_SUFFIX.length - ' Hub'.length);
 export const DESCRIPTION_MAX = 160;
 
 export function trimAtWord(text: string, max: number): string {

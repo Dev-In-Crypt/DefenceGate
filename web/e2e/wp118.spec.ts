@@ -57,7 +57,7 @@ async function expectOwnLinkHover(page: Page, card: Locator, link: Locator, labe
 for (const theme of ['light', 'dark'] as const) {
   test(`home tiles (${theme}): the tile shows hover and keyboard focus on its border; no text in it is underlined`, async ({ page }) => {
     await page.addInitScript((t) => { try { localStorage.setItem('dg-theme', t); } catch { /* none */ } }, theme);
-    await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+    await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
     // the light theme is the default and carries no attribute
     if (theme === 'dark') await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     else await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark');

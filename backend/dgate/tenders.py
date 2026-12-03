@@ -251,7 +251,7 @@ class Tender(BaseModel):
     statusNative: str | None
     amended: bool
     versionCount: int
-    # WP-114: the DefenceGate corrections the version history (`/versions`) lists besides `versionCount`: the two add up
+    # WP-114: the DefenceGate Hub corrections the version history (`/versions`) lists besides `versionCount`: the two add up
     # to its entries
     correctionCount: int = 0
     securityClearance: bool
@@ -667,7 +667,7 @@ def _version_info(conn, ids: list[int]) -> dict[int, tuple[int, datetime | None,
         real = [e for e in entries[1:] if not e.get("historic")]
         last = real[-1] if real else (entries[0] if entries else None)
         # WP-114: and how many entries the page's version history (`/versions`, corrections shown) holds beyond these:
-        # the DefenceGate corrections (versionCount 1 beside a history of 2, coverage audit of 24 October 2026)
+        # the DefenceGate Hub corrections (versionCount 1 beside a history of 2, coverage audit of 24 October 2026)
         shown = timeline(group, corrections=True)
         out[oid] = (len(entries), last["detectedAt"] if last else None, len(real),
                     max(0, len(shown) - len(entries)))

@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     status: 200,
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'content-disposition': 'attachment; filename="defencegate-account-export.json"',
+      'content-disposition': 'attachment; filename="defencegatehub-account-export.json"',
       'cache-control': 'private, no-store',
       'x-content-type-options': 'nosniff',
     },

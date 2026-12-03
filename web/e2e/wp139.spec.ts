@@ -9,7 +9,7 @@ import { MAIN_NAV, MORE_NAV } from '../lib/nav';
  */
 
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
-const HOME = { title: /DefenceGate/, h1: 'Win, partner, qualify.' };
+const HOME = { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' };
 
 test('on a phone every group of the menu is a heading of the same kind, with its pages as links under it', async ({ page }) => {
   test.skip(!isMobile(page), 'the phone menu');

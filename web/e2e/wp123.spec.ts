@@ -102,9 +102,9 @@ test.describe('against the real account API', () => {
     await signIn(page, email, first);
     await expect(page.getByText('Confirm your e-mail address first')).toBeVisible();
 
-    // confirm, from the mail in the catcher: text and HTML, from DefenceGate, no image
-    const confirm = await mailTo(page, email, 'Confirm your DefenceGate account');
-    expect(confirm.raw).toMatch(/^From: DefenceGate <[^>]+>$/m);
+    // confirm, from the mail in the catcher: text and HTML, from DefenceGate Hub, no image
+    const confirm = await mailTo(page, email, 'Confirm your DefenceGate Hub account');
+    expect(confirm.raw).toMatch(/^From: DefenceGate Hub <[^>]+>$/m);
     expect(confirm.raw).toMatch(/Content-Type: text\/html/i);
     expect(confirm.raw).not.toMatch(/<img/i);
     const verifyPath = linkIn(confirm, '/auth/verify');
@@ -136,12 +136,12 @@ test.describe('against the real account API', () => {
     await page.getByRole('textbox', { name: 'E-mail address' }).fill(email);
     await page.getByRole('button', { name: 'Send the link' }).click();
     await expect(page.getByRole('heading', { name: 'Check your mail' })).toBeVisible();
-    const resetPath = linkIn(await mailTo(page, email, 'Set a new DefenceGate password'), '/auth/reset');
+    const resetPath = linkIn(await mailTo(page, email, 'Set a new DefenceGate Hub password'), '/auth/reset');
     await page.goto(resetPath);
     await page.getByLabel('New password').fill(second);
     await page.getByRole('button', { name: 'Set the new password' }).click();
     await expect(page.getByRole('heading', { name: 'Your new password is set' })).toBeVisible();
-    await mailTo(page, email, 'Your DefenceGate password was changed');
+    await mailTo(page, email, 'Your DefenceGate Hub password was changed');
     await page.goto('/app/settings');
     await page.waitForURL(/\/signin/);                                               // the old session is gone
     await signIn(page, email, first);
@@ -186,7 +186,7 @@ test.describe('against the real account API', () => {
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Create account' }).click();
     await expect(page.getByRole('heading', { name: 'Check your mail' })).toBeVisible();
-    await page.goto(linkIn(await mailTo(page, email, 'Confirm your DefenceGate account'), '/auth/verify'));
+    await page.goto(linkIn(await mailTo(page, email, 'Confirm your DefenceGate Hub account'), '/auth/verify'));
     await page.getByLabel('The password you chose for this account').fill(PASSWORDS[0]);
     await page.getByRole('button', { name: 'Confirm my address' }).click();
     await expect(page.getByRole('heading', { name: 'Your address is confirmed' })).toBeVisible();

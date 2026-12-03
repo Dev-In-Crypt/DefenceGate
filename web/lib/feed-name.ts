@@ -1,6 +1,6 @@
 /**
- * WP-100: the name a subscription carries in a feed reader or a calendar app ("DefenceGate: radar, DE+PL"), so three
- * subscriptions are not three "DefenceGate: what changed" (persona round of 23 October 2026, p02). Pure and import-free:
+ * WP-100: the name a subscription carries in a feed reader or a calendar app ("DefenceGate Hub: radar, DE+PL"), so three
+ * subscriptions are not three "DefenceGate Hub: what changed" (persona round of 23 October 2026, p02). Pure and import-free:
  * lib/wp100.check.ts runs it on its own.
  */
 export interface FeedSearch {
@@ -31,7 +31,7 @@ export function searchSummary(f: FeedSearch): string {
   return s.length > MAX ? `${s.slice(0, MAX - 1).trimEnd()}…` : s;
 }
 
-/** `base` alone without a search; with one, the search after it ("DefenceGate deadlines: radar, DE+PL"). */
+/** `base` alone without a search; with one, the search after it ("DefenceGate Hub deadlines: radar, DE+PL"). */
 export function feedName(base: string, f: FeedSearch): string {
   const s = searchSummary(f);
   return s ? `${base}: ${s}` : base;

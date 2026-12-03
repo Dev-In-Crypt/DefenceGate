@@ -17,7 +17,7 @@ test('NEW-9: from 1024 px no footer link wraps and nothing in the footer overlap
       const b = a.getBoundingClientRect();
       return { label: a.textContent ?? '', left: b.left, right: b.right, top: b.top, bottom: b.bottom, height: b.height };
     }));
-    expect(boxes.filter((b) => b.label !== 'DefenceGate' && b.height > 36).map((b) => b.label), `${width}: labels on two lines`).toEqual([]);
+    expect(boxes.filter((b) => b.label !== 'DefenceGate Hub' && b.height > 36).map((b) => b.label), `${width}: labels on two lines`).toEqual([]);
     const overlaps: string[] = [];
     for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
       if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) overlaps.push(`${a.label} x ${b.label}`);
@@ -44,7 +44,7 @@ test('NEW-6, NEW-7: the PIC page quotes from inside a sentence with an ellipsis 
 });
 
 test('data pages NEW-5: a national call falls under "a national programme"', async ({ page }) => {
-  await visit(page, '/funding/13-pl-2026-dual-use-innovation-smes', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/funding/13-pl-2026-dual-use-innovation-smes', { title: /DefenceGate Hub/, h1: /.+/ });
   await expect(page.locator('#main')).toContainText('This call falls under a national programme.');
 });
 

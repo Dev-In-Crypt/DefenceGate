@@ -19,5 +19,6 @@ Privacy 1.7 and Terms 2.2 (26 October 2026, WP-140, approved by the owner on 25 
 Privacy 1.8 (26 October 2026, WP-148, approved by the owner on 26 October 2026): Cloudflare as processor for network security and content delivery (In short, sections 2, 4 and 8, from `docs/legal/drafts/privacy-cloudflare-draft.md`); the rest is 1.7 word for word. Terms stay 2.2.
 Privacy 1.9 (11 November 2026, owner's request of the same day): section 12, e-mails we send to organisations (outreach), and Google Workspace as the mailbox processor in section 8; the rest is 1.8 word for word. Terms stay 2.2.
 Privacy 1.10 (15 November 2026, owner's approval the same day of docs/legal/drafts/privacy-1.10-stats.md): section 3 visit statistics (page address, referring site, device; country as separate totals) and the In short line; the rest is 1.9 word for word. Terms stay 2.2.
+Privacy 1.11 and Terms 2.3 (3 December 2026, WP-178, owner's decision of the same day): the product's name is DefenceGate Hub; the rest is 1.10 / 2.2 word for word (the privacy text does not name the product, so only its lead changed; the terms name it seven times).
 Terms 1.1 and earlier, Privacy 1.2 and earlier: texts are in git history only
 (`git log -- "web/app/(public)/terms/page.tsx"`), not copied here.

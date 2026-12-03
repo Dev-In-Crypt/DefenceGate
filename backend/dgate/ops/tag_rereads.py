@@ -1,4 +1,4 @@
-"""Annotate, as `remapped`, the PLACSP versions that are DefenceGate's own re-reading (WP-103, persona p10).
+"""Annotate, as `remapped`, the PLACSP versions that are DefenceGate Hub's own re-reading (WP-103, persona p10).
 
 On 15 October 2026 at 06:48-06:49 the live PLACSP walk read again notices whose held version the mapper before
 12 October 2026 had written: the value with VAT, no legal basis, the feed's stamp as the publication date. The new

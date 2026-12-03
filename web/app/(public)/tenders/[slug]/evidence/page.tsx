@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!tender) return { title: 'Tender not found', robots: { index: false } };
   return buildMetadata({
     title: tenderTitle(tender, 'Evidence: '),
-    description: 'A printable record of what DefenceGate holds for this notice, its source and its version history.',
+    description: 'A printable record of what DefenceGate Hub holds for this notice, its source and its version history.',
     path: `/tenders/${tender.slug}/evidence`,
     noindex: true,
   });
@@ -85,7 +85,7 @@ export default async function TenderEvidencePage({ params }: Props) {
       </div>
 
       <header className="flex flex-col gap-3">
-        <p className="m-0 font-mono text-mono text-ink-muted">DefenceGate evidence record · generated {formatStamp(generated)}</p>
+        <p className="m-0 font-mono text-mono text-ink-muted">DefenceGate Hub evidence record · generated {formatStamp(generated)}</p>
         <h1 lang={isNonEnglish(tender.titleLanguage) ? (tender.titleLanguage ?? undefined) : undefined}
           className="m-0 break-words text-h1-sm md:text-h1 print:text-[22px] print:leading-7">{tender.title}</h1>
         <p className="m-0 text-body text-ink-muted">Notice {tender.noticeId} · {tender.buyerName} · {tender.source.sourceName}</p>
@@ -97,7 +97,7 @@ export default async function TenderEvidencePage({ params }: Props) {
 
       <section aria-labelledby="held" className={PANEL}>
         <h2 id="held" className="m-0 text-h3">What we hold</h2>
-        <p className="m-0 text-small text-ink-muted">The fields below are as DefenceGate holds them. Normalised fields and the defence label are ours; they are not part of the original notice.</p>
+        <p className="m-0 text-small text-ink-muted">The fields below are as DefenceGate Hub holds them. Normalised fields and the defence label are ours; they are not part of the original notice.</p>
         <dl className="m-0 flex flex-col">
           <Row label="Record">
             <Mono>{absoluteUrl(pagePath)}</Mono>
@@ -205,7 +205,7 @@ export default async function TenderEvidencePage({ params }: Props) {
         <h2 id="versions" className="m-0 text-h3">Version shown and history</h2>
         <p className="m-0 text-body">
           This record shows <strong>version {versionNo}</strong>
-          {shown ? <>, first observed by DefenceGate on <Mono>{formatStamp(shown.detectedAt)}</Mono></> : null}.
+          {shown ? <>, first observed by DefenceGate Hub on <Mono>{formatStamp(shown.detectedAt)}</Mono></> : null}.
           {' '}{versions.length > 1 ? `${versions.length} versions have been observed.` : versions.length === 1 ? 'One version has been observed.' : 'The version history could not be read when this page was generated.'}
         </p>
         <p className="m-0 text-small text-ink-muted">
@@ -217,7 +217,7 @@ export default async function TenderEvidencePage({ params }: Props) {
       <section aria-labelledby="authority" className={cn(PANEL, 'print:border-ink')}>
         <h2 id="authority" className="m-0 text-h3">The original is authoritative</h2>
         <p className="m-0 text-body">
-          The original notice at {tender.source.sourceName} is the authoritative record. This page documents what DefenceGate held and when; it is not the notice, not an official publication and not legal advice. Confirm every fact at the source before you rely on it.
+          The original notice at {tender.source.sourceName} is the authoritative record. This page documents what DefenceGate Hub held and when; it is not the notice, not an official publication and not legal advice. Confirm every fact at the source before you rely on it.
         </p>
         <p className="m-0 text-small text-ink-muted print:hidden">
           Back to the <Link href={pagePath} className="font-semibold">notice</Link> or read how we <Link href="/methodology" className="font-semibold">collect and classify</Link>.

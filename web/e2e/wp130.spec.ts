@@ -9,7 +9,7 @@ import { visit } from './helpers';
 
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
-const SUFFIX = ' · DefenceGate';
+const SUFFIX = ' · DefenceGate Hub';
 
 async function ldOf(page: Page, type: string): Promise<Record<string, any>[]> {
   const blocks = await page.locator('script[type="application/ld+json"]').evaluateAll((s) => s.map((n) => JSON.parse(n.textContent ?? '{}')));
@@ -26,14 +26,14 @@ test('1: tender page titles are unique and say what is bought, with the notice n
     const title = await page.title();
     const h1 = squash(await page.locator('#main h1').first().innerText());
     expect(title.endsWith(SUFFIX), title).toBe(true);
-    expect(title.length, title).toBeLessThanOrEqual(60);
+    expect(title.length, title).toBeLessThanOrEqual(64);   // WP-178: 46 for the page and the suffix (lib/seo-trim.ts)
     const m = /^(.+?)(?: \(([^()]+)\))?$/.exec(title.slice(0, -SUFFIX.length))!;
     const subject = m[1].replace(/…$/, '');
     // the subject is what the page's heading says (cut at a word or a phrase end, never mid-word); the notice number follows it when
     // both fit, else the subject was the longer one
     expect(h1.startsWith(subject), `${title} / ${h1}`).toBe(true);
     if (m[2]) await expect(page.locator('#main')).toContainText(m[2]);
-    else expect(h1.length + ' (123456-2026)'.length, `${title}: no number although it fitted`).toBeGreaterThan(60 - SUFFIX.length);
+    else expect(h1.length + ' (123456-2026)'.length, `${title}: no number although it fitted`).toBeGreaterThan(64 - SUFFIX.length);
     titles.push(title);
   }
   expect(new Set(titles).size, titles.join(' | ')).toBe(titles.length);
@@ -51,7 +51,7 @@ test('1: descriptions of the detail pages are not cut inside a word; the supplie
 });
 
 test('2: each homepage tile link is named by all the words it shows (WCAG 2.5.3 Label in Name)', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const links = page.locator('a[data-tile], [data-tile-action]');
   await expect(links).toHaveCount(4);
   for (const link of await links.all()) {
@@ -144,7 +144,7 @@ test('7: an organisation description puts its years in a sentence; requirement a
   await page.goto('/requirements/ncage');
   const [article] = await ldOf(page, 'Article');
   for (const who of [article.author, article.publisher]) {
-    expect(who).toMatchObject({ '@type': 'Organization', name: 'DefenceGate' });
+    expect(who).toMatchObject({ '@type': 'Organization', name: 'DefenceGate Hub' });
     expect(who.logo.url).toMatch(/\/brand\/app-icon\.svg$/);
   }
 });

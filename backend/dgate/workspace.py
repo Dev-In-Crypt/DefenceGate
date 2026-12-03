@@ -69,10 +69,10 @@ _COUNTRY = re.compile(r"^[A-Z]{2}$")
 
 router = APIRouter(prefix="/v1/account", dependencies=[Depends(internal_only), Depends(no_store)])
 
-INVITE_MAIL = ("You are invited to a DefenceGate team",
-               "A DefenceGate account invited this address to its team workspace. Members share that account's plan, "
+INVITE_MAIL = ("You are invited to a DefenceGate Hub team",
+               "A DefenceGate Hub account invited this address to its team workspace. Members share that account's plan, "
                "saved searches, shortlist and follows.\n\n"
-               "To join, sign in to DefenceGate with this address (or create an account with it), then open this link. "
+               "To join, sign in to DefenceGate Hub with this address (or create an account with it), then open this link. "
                "It works once and expires in 7 days:\n\n{link}\n\n"
                "If you do not want to join, ignore this message. Nothing happens without you.")
 

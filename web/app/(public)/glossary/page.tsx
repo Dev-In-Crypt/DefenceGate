@@ -20,7 +20,7 @@ const ENTRIES = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, 'en', 
 function definedTerms() {
   return {
     '@context': 'https://schema.org', '@type': 'DefinedTermSet',
-    name: 'DefenceGate glossary', url: absoluteUrl('/glossary'),
+    name: 'DefenceGate Hub glossary', url: absoluteUrl('/glossary'),
     hasDefinedTerm: ENTRIES.map((e) => ({
       '@type': 'DefinedTerm', name: e.term, termCode: e.id, description: e.body, url: absoluteUrl(`/glossary#${e.id}`),
     })),

@@ -27,7 +27,7 @@ const changes: Change[] = [
 ];
 
 const options = {
-  origin: 'https://defencegatehub.com', selfPath: '/changes.atom', pagePath: '/changes', title: 'DefenceGate: what changed',
+  origin: 'https://defencegatehub.com', selfPath: '/changes.atom', pagePath: '/changes', title: 'DefenceGate Hub: what changed',
   subtitle: 'The last 14 days.', generatedAt: '2026-10-15T00:00:00Z',
 };
 
@@ -84,7 +84,7 @@ assert.equal(self.length, 1);
 assert.equal(self[0].attrs.href, 'https://defencegatehub.com/changes.atom');
 assert.equal(self[0].attrs.type, 'application/atom+xml');
 assert.equal(kids(feed, 'author').length, 1, 'a feed-level author, as the entries carry none');
-assert.equal(kids(kids(feed, 'author')[0], 'name')[0].text, 'DefenceGate');
+assert.equal(kids(kids(feed, 'author')[0], 'name')[0].text, 'DefenceGate Hub');
 
 // Entries: id, title, updated, an alternate link; ids unique and stable tag URIs.
 const entries = kids(feed, 'entry');

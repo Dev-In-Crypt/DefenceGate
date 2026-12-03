@@ -57,9 +57,10 @@ def test_a_code_is_valid_one_step_either_side_and_only_once():
 def test_the_otpauth_uri_carries_the_key_the_app_needs():
     secret = credentials.new_totp_secret()
     uri = credentials.otpauth_uri(secret, "ann@example.com")
-    assert uri.startswith("otpauth://totp/DefenceGate%3Aann%40example.com?secret=")
+    assert uri.startswith("otpauth://totp/DefenceGate%20Hub%3Aann%40example.com?secret=")
     key = uri.split("secret=")[1].split("&")[0]
     assert base64.b32decode(key + "=" * (-len(key) % 8)) == secret
+    assert "&issuer=DefenceGate%20Hub&" in uri   # the issuer the authenticator app shows, encoded (WP-178)
     assert "digits=6" in uri and "period=30" in uri and len(secret) == 20
 
 

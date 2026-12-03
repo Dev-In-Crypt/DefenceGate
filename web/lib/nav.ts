@@ -48,7 +48,7 @@ export const MAIN_NAV: readonly NavItem[] = [
  * The desktop bar keeps the owner's four items.
  */
 export const MORE_NAV: NavItem = { key: 'more', label: 'About', children: [
-  { label: 'About DefenceGate', href: '/about' }, { label: 'Pricing', href: '/pricing' }, { label: 'Methodology', href: '/methodology' },
+  { label: 'About DefenceGate Hub', href: '/about' }, { label: 'Pricing', href: '/pricing' }, { label: 'Methodology', href: '/methodology' },
   { label: 'Source status', href: '/data' }, { label: 'Glossary', href: '/glossary' },
 ] };
 
@@ -70,7 +70,7 @@ export const FOOTER_GROUPS: { title: string; links: readonly FooterLink[] }[] = 
     { label: 'Glossary', href: '/glossary' }, { label: 'CPV finder', href: '/cpv' },
   ] },
   { title: 'About', links: [
-    { label: 'About DefenceGate', href: '/about' }, { label: 'Pricing', href: '/pricing' }, { label: 'Opportunity pack', href: '/pack' },
+    { label: 'About DefenceGate Hub', href: '/about' }, { label: 'Pricing', href: '/pricing' }, { label: 'Opportunity pack', href: '/pack' },
     // WP-154: footer only until the owner places it in the menu
     { label: 'Company signals', href: '/signals' },
     // WP-161: "not open yet" was false on launch day; billing open (a build setting) means sign-in is open too

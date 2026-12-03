@@ -446,7 +446,7 @@ def _checkout_completed(conn, event: dict[str, Any]) -> str:
                  (checkout["id"],))
     if live and live["creem_subscription_id"] not in (None, _id(sub)) and not over(live["status"], live["current_period_end"]):
         # Paid twice (two checkouts opened in two tabs): the first stays, the operator refunds the second.
-        notify(f"DefenceGate billing: account {checkout['account_id']} paid a second subscription "
+        notify(f"DefenceGate Hub billing: account {checkout['account_id']} paid a second subscription "
                f"({_id(sub)}); refund it in Creem")
         return "second_subscription"
     if live and live["creem_subscription_id"] == _id(sub) and live["last_event_at"] > event["_at"]:
@@ -505,7 +505,7 @@ def _refund_or_dispute(conn, event: dict[str, Any]) -> str:
         return "older"
     if event["eventType"] == "dispute.created":
         status = "disputed"
-        notify(f"DefenceGate billing: a dispute was opened for account {row['account_id']}")
+        notify(f"DefenceGate Hub billing: a dispute was opened for account {row['account_id']}")
     else:   # a refund ends the plan only when Creem says the subscription ended with it
         status = "canceled" if isinstance(sub, dict) and sub.get("status") == "canceled" else row["status"]
     _write(conn, row["account_id"], row["plan"], row["period"], status, None, None, None, event,

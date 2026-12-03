@@ -17,8 +17,8 @@ import { supplierContracts } from './mock/suppliers';
 import type { MarketStats } from './types';
 
 // ---- 2. A subscription is named after its search ----
-assert.equal(feedName('DefenceGate', { q: 'radar', country: ['DE', 'PL'] }), 'DefenceGate: radar, DE+PL');
-assert.equal(feedName('DefenceGate deadlines', {}), 'DefenceGate deadlines', 'no search: the plain name');
+assert.equal(feedName('DefenceGate Hub', { q: 'radar', country: ['DE', 'PL'] }), 'DefenceGate Hub: radar, DE+PL');
+assert.equal(feedName('DefenceGate Hub deadlines', {}), 'DefenceGate Hub deadlines', 'no search: the plain name');
 assert.equal(searchSummary({ country: ['FR', 'ES', 'PT'], cpv: ['3581', '181'], status: 'open' }), 'FR+ES+PT, CPV 3581+181', 'open is the default status');
 assert.equal(searchSummary({ scope: 'core', status: 'closed' }), 'military goods and works, closed');
 assert.ok(searchSummary({ q: 'x'.repeat(200) }).length <= 80, 'a long search is shortened');

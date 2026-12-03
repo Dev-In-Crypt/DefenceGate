@@ -21,7 +21,7 @@ test('NEW-5: no title or description of these pages is cut, and each fits its li
     const description = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
     expect(title, `${path} title`).not.toContain('…');
     expect(description, `${path} description`).not.toContain('…');
-    expect(title.length, `${path} title: ${title}`).toBeLessThanOrEqual(60);
+    expect(title.length, `${path} title: ${title}`).toBeLessThanOrEqual(64);   // WP-178: 46 for the page and " · DefenceGate Hub" (lib/seo-trim.ts)
     expect(description.length, `${path} description: ${description}`).toBeLessThanOrEqual(160);
     expect(description.length, `${path} description says something`).toBeGreaterThanOrEqual(40);
   }

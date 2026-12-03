@@ -37,7 +37,7 @@ export async function GET(request: Request): Promise<Response> {
     status: 200,
     headers: {
       'content-type': 'text/csv; charset=utf-8',
-      'content-disposition': `attachment; filename="defencegate-suppliers-${r.data.asOf}.csv"`,
+      'content-disposition': `attachment; filename="defencegatehub-suppliers-${r.data.asOf}.csv"`,
       'x-content-type-options': 'nosniff',
       ...NO_STORE,
     },

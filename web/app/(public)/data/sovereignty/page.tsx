@@ -7,7 +7,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
   title: 'Where the data runs',
-  description: 'What DefenceGate runs where: server, archive and backups, account mail, DNS, certificate, code and the language-model service. What is in the EU and what is not.',
+  description: 'What DefenceGate Hub runs where: server, archive and backups, account mail, DNS, certificate, code and the language-model service. What is in the EU and what is not.',
   path: '/data/sovereignty',
 });
 
@@ -95,7 +95,7 @@ export default function SovereigntyPage() {
       toc
       crumbs={[{ label: 'Home', href: '/' }, { label: 'Source status', href: '/data' }, { label: 'Where the data runs', href: '/data/sovereignty' }]}
       title="Where the data runs"
-      lead={`What DefenceGate runs where, as read on ${CHECKED} (the language-model row corrected on ${CORRECTED}, the mail row added on 26 October 2026, the backup row checked again on ${BACKUPS_CHECKED}). The site and its data are on servers in the EU. Some services we depend on are not: they are listed below, with what each one sees.`}
+      lead={`What DefenceGate Hub runs where, as read on ${CHECKED} (the language-model row corrected on ${CORRECTED}, the mail row added on 26 October 2026, the backup row checked again on ${BACKUPS_CHECKED}). The site and its data are on servers in the EU. Some services we depend on are not: they are listed below, with what each one sees.`}
     >
       <ContentSection title="In the EU">
         <Table rows={RUNS_IN_THE_EU} />

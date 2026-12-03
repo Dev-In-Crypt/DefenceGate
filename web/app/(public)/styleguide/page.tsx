@@ -101,7 +101,7 @@ export default async function StyleguidePage() {
 
   return (
     <>
-      <PageHeader title="Styleguide" lead="Tokens and shared components. Values come from the DefenceGate design system; see README for the mapping." />
+      <PageHeader title="Styleguide" lead="Tokens and shared components. Values come from the DefenceGate Hub design system; see README for the mapping." />
 
       <Section id="brand" title="Brand">
         <div className="grid gap-4 md:grid-cols-2">

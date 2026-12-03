@@ -6,7 +6,7 @@ import { displayName } from './display-name';
 import { BUYER_COUNTRIES, COUNTRIES, countryName, cpvLabel } from './taxonomy';
 
 export const SITE = {
-  name: 'DefenceGate',
+  name: 'DefenceGate Hub',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://defencegatehub.com',
   tagline: 'Your way into European defence supply chains.',
 } as const;
@@ -18,7 +18,7 @@ export const SITE = {
  */
 export const NOT_FOUND_META: Metadata = {
   title: 'Page not found',
-  description: 'This address is not a page of DefenceGate. Browse defence tenders, buyers and funding calls from here.',
+  description: 'This address is not a page of DefenceGate Hub. Browse defence tenders, buyers and funding calls from here.',
   robots: { index: false, follow: true },
 };
 
@@ -111,7 +111,7 @@ export function tenderSubject(title: string, country?: string | null): string {
 }
 
 /**
- * WP-130 (r7 audit: 2 of 3 sampled tender pages were titled "France-Toulon · DefenceGate", the notice number always cut away): a tender
+ * WP-130 (r7 audit: 2 of 3 sampled tender pages were titled "France-Toulon · DefenceGate Hub", the notice number always cut away): a tender
  * page's title is its subject (else its main product code's label, else its buyer) and its notice number, within the title limit.
  */
 export function tenderTitle(t: Pick<Tender, 'title' | 'noticeId' | 'country' | 'cpv' | 'buyerName'>, lead = ''): string {

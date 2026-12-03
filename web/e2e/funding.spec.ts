@@ -59,7 +59,7 @@ test('a call page says who pays, who can apply, the terms and where the official
   await visit(page, '/funding', { title: /funding/i, h1: /funding/i });
   const href = await page.locator('a[href^="/funding/"]:not([href*="export"])').first().getAttribute('href');
   expect(href, 'a call link on /funding').toMatch(/^\/funding\/\d+/);
-  await visit(page, href!, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href!, { title: /DefenceGate Hub/, h1: /.+/ });
   await expect(page.getByRole('heading', { name: 'Who can apply', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Terms', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Eligibility', exact: true })).toHaveCount(0);

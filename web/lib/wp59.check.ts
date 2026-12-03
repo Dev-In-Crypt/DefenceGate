@@ -36,8 +36,8 @@ assert.equal(trimAtPhrase('Glossary of defence procurement and funding terms', T
 
 const alerts = 'E-mail alerts and saved searches are being prepared and are not open yet. What works today without an account: filters in the address, CSV, a deadline calendar file and a feed of what changed.';
 assert.equal(trimAtPhrase(alerts, DESCRIPTION_MAX, 40, '.'), 'E-mail alerts and saved searches are being prepared and are not open yet.');
-const terms = 'The terms on which DefenceGate is provided: what the service is, that the original source is authoritative, acceptable use, corrections and removal, and limits of liability.';
-assert.equal(trimAtPhrase(terms, DESCRIPTION_MAX, 40, '.'), 'The terms on which DefenceGate is provided.');
+const terms = 'The terms on which DefenceGate Hub is provided: what the service is, that the original source is authoritative, acceptable use, corrections and removal, and limits of liability.';
+assert.equal(trimAtPhrase(terms, DESCRIPTION_MAX, 40, '.'), 'The terms on which DefenceGate Hub is provided.');
 const regulation = 'Changes in the rules that matter to a defence supplier (SAFE, EDIP, the Ukraine Support Instrument, the European Defence Fund, the defence procurement directive and export control).';
 assert.equal(trimAtPhrase(regulation, DESCRIPTION_MAX, 40, '.'), 'Changes in the rules that matter to a defence supplier.');
 const requirements = 'What separates a company from taking part in EDF, EDIP, SAFE and NATO supply: each requirement, who issues it (in the countries covered so far), what it costs and how long it takes, with the source and the date it was last reviewed.';

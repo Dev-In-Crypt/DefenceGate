@@ -112,7 +112,7 @@ test('1, 3: the five steps ask 35 questions at most; the results then count none
 test('3: the five steps ask 24 questions at least, and the pages that count them say 24 to 35', async ({ page }) => {
   await answerAssess(page, 'assess-ua.json');
   expect(await walk(page, SHORTEST), 'questions per step, shortest route').toEqual([7, 5, 2, 8, 2]);
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const tile = page.locator('[data-tile]').nth(2);
   // WP-150: the tile lost its description; its figure says the five steps and the range
   await expect(tile.locator('[data-figure]')).toContainText('steps, 24 to 35 questions');

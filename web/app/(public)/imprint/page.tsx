@@ -14,7 +14,7 @@ const FIELDS = (Object.entries(PROVIDER) as [string, string | undefined][]).filt
 
 export const metadata: Metadata = buildMetadata({
   title: 'Imprint',
-  description: FIELDS.length ? 'Provider details for DefenceGate.' : 'Provider details for DefenceGate: not published yet.',
+  description: FIELDS.length ? 'Provider details for DefenceGate Hub.' : 'Provider details for DefenceGate Hub: not published yet.',
   path: '/imprint',
   noindex: true,
 });

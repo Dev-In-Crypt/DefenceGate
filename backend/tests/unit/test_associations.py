@@ -81,13 +81,13 @@ def test_a_mail_goes_out_under_the_association_s_name_from_our_address(tmp_path,
     monkeypatch.setenv("DGATE_SMTP_FROM", "digest@example.test")
     config.reset_cache()
     try:
-        msg = mailer.build_message("a@example.test", "s", "b", sender_name="Cluster Ñ via DefenceGate",
+        msg = mailer.build_message("a@example.test", "s", "b", sender_name="Cluster Ñ via DefenceGate Hub",
                                    headers={"List-Unsubscribe": "<https://site.test/unsubscribe?token=x>"})
-        assert "digest@example.test" in msg["From"] and "via DefenceGate" in str(msg["From"])
+        assert "digest@example.test" in msg["From"] and "via DefenceGate Hub" in str(msg["From"])
         assert msg["List-Unsubscribe"] == "<https://site.test/unsubscribe?token=x>"
-        assert mailer.build_message("a@example.test", "s", "b")["From"] == "DefenceGate <digest@example.test>"
+        assert mailer.build_message("a@example.test", "s", "b")["From"] == "DefenceGate Hub <digest@example.test>"
         assert mailer.send_mail("a@example.test", "s", "b", sender_name="X\r\nBcc: b@example.test") is False
-        assert mailer.send_mail("a@example.test", "s", "b", sender_name="Cluster via DefenceGate") is True
+        assert mailer.send_mail("a@example.test", "s", "b", sender_name="Cluster via DefenceGate Hub") is True
         assert len(list(tmp_path.glob("*.eml"))) == 1
     finally:
         config.reset_cache()

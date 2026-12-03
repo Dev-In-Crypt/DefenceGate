@@ -72,7 +72,7 @@ test('the branded select: Tab from the open list chooses and moves on from the s
 
 test('Escape on a link of a header menu returns focus to its button', async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) < 1280, 'the menus of the bar are shown from xl');
-  await visit(page, '/', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /.+/ });
   // WP-117: the Companies group is now Partners (a button only)
   const button = page.getByRole('button', { name: 'Partners', exact: true });
   await button.focus();
@@ -86,7 +86,7 @@ test('Escape on a link of a header menu returns focus to its button', async ({ p
 });
 
 test('after a client-side route change focus is on the new page heading; on the first load it is not moved', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /.+/ });
   expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY');
   if (isMobile(page)) {
     await page.getByRole('button', { name: 'Open menu' }).click();
@@ -119,14 +119,14 @@ test('the legal-form error belongs to its group: fieldset described by it, radio
 
 test('filtered and paged list views have titles of their own', async ({ page }) => {
   const cases: [string, RegExp][] = [
-    ['/tenders', /^Defence and dual-use tenders · DefenceGate$/],
-    ['/tenders?page=2', /^Tenders, page 2 · DefenceGate$/],
-    ['/tenders?country=DE', /^Tenders in Germany · DefenceGate$/],
-    ['/funding?page=2', /^Funding calls, page 2 · DefenceGate$/],
-    ['/funding?q=drone', /^Funding calls: “drone” · DefenceGate$/],
-    ['/buyers?country=PL', /^Buyers in Poland · DefenceGate$/],
-    ['/organisations?country=DE', /^Organisations in Germany · DefenceGate$/],
-    ['/suppliers?country=DE', /^Companies, supplier map in Germany · DefenceGate$/],   // WP-176 (A-27, moved on purpose)
+    ['/tenders', /^Defence and dual-use tenders · DefenceGate Hub$/],
+    ['/tenders?page=2', /^Tenders, page 2 · DefenceGate Hub$/],
+    ['/tenders?country=DE', /^Tenders in Germany · DefenceGate Hub$/],
+    ['/funding?page=2', /^Funding calls, page 2 · DefenceGate Hub$/],
+    ['/funding?q=drone', /^Funding calls: “drone” · DefenceGate Hub$/],
+    ['/buyers?country=PL', /^Buyers in Poland · DefenceGate Hub$/],
+    ['/organisations?country=DE', /^Organisations in Germany · DefenceGate Hub$/],
+    ['/suppliers?country=DE', /^Companies, supplier map in Germany · DefenceGate Hub$/],   // WP-176 (A-27, moved on purpose)
   ];
   for (const [url, title] of cases) {
     await page.goto(url);

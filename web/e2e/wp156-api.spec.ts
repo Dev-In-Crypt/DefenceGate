@@ -78,7 +78,7 @@ test('the supplier map links its CSV; a Consultant gets the file, anyone else go
   await signIn(context, baseURL, S.consultant);
   await visit(page, '/suppliers?country=DE', list);
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-supplier-csv] a[href^="/suppliers/export.csv"]').click()]);
-  expect(download.suggestedFilename()).toBe('defencegate-suppliers-2026-10-12.csv');
+  expect(download.suggestedFilename()).toBe('defencegatehub-suppliers-2026-10-12.csv');
   const bytes = readFileSync((await download.path())!);
   expect([...bytes.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
   const text = bytes.toString('utf8');
@@ -110,7 +110,7 @@ test('the eligibility pack: a menu entry and the list for Pro, the plan for an a
   await widths(page, 'pack-pro');
 
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-pack-csv]').click()]);
-  expect(download.suggestedFilename()).toBe('defencegate-eligibility-2026-10-12.csv');
+  expect(download.suggestedFilename()).toBe('defencegatehub-eligibility-2026-10-12.csv');
   const csv = readFileSync((await download.path())!, 'utf8').slice(1).split('\r\n');
   expect(csv[0]).toBe('call,programme,topic,deadline,verdict,rule,outcome,reason,quote,call_page,source_page');
   expect(csv.some((l) => l.startsWith('SME cyber resilience,Horizon Europe,HORIZON-CL3-2026-156102,2026-12-01T17:00:00Z,') && l.includes('Only SMEs may apply.'))).toBe(true);

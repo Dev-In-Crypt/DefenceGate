@@ -253,7 +253,7 @@ export async function tendersCsvResponse(url: URL, forwardedFor: string | null =
         ...(next ? { next } : {}),
       };
     }, clientIp(forwardedFor));
-    return 'busy' in r ? busy() : csvResponse(r.value, 'defencegate-tenders');
+    return 'busy' in r ? busy() : csvResponse(r.value, 'defencegatehub-tenders');
   } catch (err) {
     console.error('tenders csv export failed:', err instanceof Error ? err.message : String(err));
     return failure(err);
@@ -264,12 +264,12 @@ export async function tendersCsvResponse(url: URL, forwardedFor: string | null =
 export async function supplierContractsCsvResponse(slug: string): Promise<Response> {
   try {
     const got = await getSupplierContracts(slug).catch(whenRemoved);
-    if (got === REMOVED) return text(410, 'This supplier was removed from DefenceGate on request.');
+    if (got === REMOVED) return text(410, 'This supplier was removed from DefenceGate Hub on request.');
     if (!got) return text(404, 'There is no such supplier.');
     const cut = got.total > got.items.length;
     return csvResponse({
       body: toCsv(SUPPLIER_CONTRACT_HEADER, supplierContractRows(got, absoluteUrl)), total: cut ? null : got.total, rows: got.items.length, cap: got.cap,
-    }, `defencegate-supplier-${got.slug}`);
+    }, `defencegatehub-supplier-${got.slug}`);
   } catch (err) {
     console.error('supplier csv export failed:', err instanceof Error ? err.message : String(err));
     return failure(err);
@@ -289,7 +289,7 @@ export async function marketCsvResponse(url: URL): Promise<Response> {
     if (filters.cpv?.length) q.set('cpv', filters.cpv.join(','));
     if (filters.scope) q.set('scope', filters.scope);
     const rows = marketRows(stats, terms, absoluteUrl(`/market${q.size ? `?${q.toString()}` : ''}`));
-    return csvResponse({ body: toCsv(MARKET_HEADER, rows), total: rows.length, rows: rows.length, cap: rows.length }, 'defencegate-market');
+    return csvResponse({ body: toCsv(MARKET_HEADER, rows), total: rows.length, rows: rows.length, cap: rows.length }, 'defencegatehub-market');
   } catch (err) {
     console.error('market csv export failed:', err instanceof Error ? err.message : String(err));
     return failure(err);
@@ -314,7 +314,7 @@ export async function callsCsvResponse(url: URL, forwardedFor: string | null = n
       const cut = truncationRow(CALL_HEADER.length, items.length, total, cap);
       return { body: toCsv(CALL_HEADER, [...items.map(callRow), ...(cut ? [cut] : [])]), total, rows: items.length, cap };
     }, clientIp(forwardedFor));
-    return 'busy' in r ? busy() : csvResponse(r.value, 'defencegate-funding');
+    return 'busy' in r ? busy() : csvResponse(r.value, 'defencegatehub-funding');
   } catch (err) {
     console.error('funding csv export failed:', err instanceof Error ? err.message : String(err));
     return failure(err);

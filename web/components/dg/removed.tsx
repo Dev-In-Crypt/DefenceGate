@@ -28,8 +28,8 @@ export function RemovedOnRequest({ what }: { what: 'notice' | 'buyer' | 'call' |
       crumbs={[{ label: 'Home', href: '/' }, { label: person ? 'Not shown' : 'Removed on request', href: '/' }]}
       title={person ? 'Not shown' : 'Removed on request'}
       lead={person
-        ? 'This organisation page is not shown. It was removed on request, or the entry is the name of a natural person, which DefenceGate does not publish.'
-        : `This ${noun} was removed from DefenceGate on request. It is no longer shown or listed here.`}
+        ? 'This organisation page is not shown. It was removed on request, or the entry is the name of a natural person, which DefenceGate Hub does not publish.'
+        : `This ${noun} was removed from DefenceGate Hub on request. It is no longer shown or listed here.`}
     />
   );
 }

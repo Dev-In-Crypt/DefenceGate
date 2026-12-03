@@ -81,11 +81,11 @@ assert.equal(countPlus(26, true), '26+');
 assert.equal(countPlus(1526, true), '1,526+');
 assert.equal(countPlus(26, false), '26');
 
-// ---------------------------------------------------------------- 15. how to cite a figure (terms, 12: DefenceGate, the source, the date)
+// ---------------------------------------------------------------- 15. how to cite a figure (terms, 12: DefenceGate Hub, the source, the date)
 
 assert.equal(citeLine(['TED', 'PLACSP'], '25 Oct 2026, 10:28 UTC', 'https://defencegatehub.com/market'),
-  'DefenceGate (https://defencegatehub.com/market), from TED and PLACSP, figures as of 25 Oct 2026, 10:28 UTC.');
-assert.equal(citeLine(['TED'], '25 Oct 2026', 'https://x.test/market'), 'DefenceGate (https://x.test/market), from TED, figures as of 25 Oct 2026.');
+  'DefenceGate Hub (https://defencegatehub.com/market), from TED and PLACSP, figures as of 25 Oct 2026, 10:28 UTC.');
+assert.equal(citeLine(['TED'], '25 Oct 2026', 'https://x.test/market'), 'DefenceGate Hub (https://x.test/market), from TED, figures as of 25 Oct 2026.');
 assert.match(citeLine([], '25 Oct 2026', 'https://x.test/market'), /from TED and national portals/);
 
 // ---------------------------------------------------------------- 17. the scope note in the labels' words

@@ -60,7 +60,7 @@ test('the header has the four items and the search field; the footer repeats eac
 
 test('on a phone the menu lists every item, each a target of 44 px, and starts with the search field', async ({ page }) => {
   test.skip(!isMobile(page), 'the phone menu');
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   await page.getByRole('button', { name: 'Open menu' }).click();
   const menu = page.getByRole('navigation', { name: 'Main menu' });
   await expect(menu.getByRole('searchbox')).toBeFocused();
@@ -92,7 +92,7 @@ test('the search finds the same words in every list and leads to each list, filt
 });
 
 test('the header search and the home search open the results page', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const home = page.locator('#main').getByRole('search', { name: 'Site search' });
   await home.getByRole('searchbox').fill('Demo');
   await home.getByRole('button', { name: 'Search' }).click();
@@ -110,7 +110,7 @@ test('the header search and the home search open the results page', async ({ pag
 // WP-117 (owner's option A, 25 Oct 2026): the three task buttons under the lead became the three question tiles under the search.
 test('home: the lead, the search and the three tasks before anything else; no "What is in here"', async ({ page }) => {
   // WP-150: the owner's shorter lead (27 Oct 2026)
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.', text: [/^Defence tenders, EU funding calls, partners and an eligibility check\./] });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.', text: [/^Defence tenders, EU funding calls, partners and an eligibility check\./] });
   const tasks = page.getByRole('list', { name: 'What do you want to know?' });
   // WP-121 (moved): the first task is two actions (tenders, funding), the partners task opens the organisations in EU-funded defence projects
   await expect(tasks.getByRole('link', { name: /^Browse tenders/ })).toHaveAttribute('href', '/tenders');
@@ -144,7 +144,7 @@ test('Check my company asks first what you want and leads to the check that answ
 });
 
 test('the old addresses still answer; /companies opens the Won contracts tab; the sitemap lists the pages, not the redirect', async ({ page, request }) => {
-  await visit(page, '/companies', { title: /DefenceGate/, h1: 'Companies' });
+  await visit(page, '/companies', { title: /DefenceGate Hub/, h1: 'Companies' });
   await expect(page).toHaveURL(/\/suppliers$/);
   const tabs = page.getByRole('navigation', { name: 'Companies' });
   await expect(tabs.getByRole('link', { name: 'Won contracts' })).toHaveAttribute('aria-current', 'page');

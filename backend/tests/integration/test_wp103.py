@@ -1,6 +1,6 @@
 """WP-103 (persona round of 24 October 2026) against a real Postgres: VEAT and supply-scope result notices are read for
 their winners, a figure the notice's own estimate contradicts is set aside, PLACSP call-offs held as ceilings become
-contracts, TED's own field names give the framework ceiling, DefenceGate's re-read versions are annotated and stay out of
+contracts, TED's own field names give the framework ceiling, DefenceGate Hub's re-read versions are annotated and stay out of
 the change list, the stale statuses, Ley 24/2011 as the directive, and an award page whose winners were not read."""
 
 from __future__ import annotations

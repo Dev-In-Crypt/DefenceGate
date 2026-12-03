@@ -30,8 +30,8 @@ for (const path of EXPORTS) {
 }
 
 test('item 2: an unknown company group and a week outside the archive are titled Page not found', async ({ page }) => {
-  await visit(page, '/suppliers?group=zzz', { status: 404, title: /^Page not found · DefenceGate$/, h1: 'This page is not in the directory' });
-  await visit(page, '/changes?week=2026-W01', { status: 404, title: /^Page not found · DefenceGate$/, h1: 'This page is not in the directory' });
+  await visit(page, '/suppliers?group=zzz', { status: 404, title: /^Page not found · DefenceGate Hub$/, h1: 'This page is not in the directory' });
+  await visit(page, '/changes?week=2026-W01', { status: 404, title: /^Page not found · DefenceGate Hub$/, h1: 'This page is not in the directory' });
   // a known group and a week of the archive keep their own titles
   await visit(page, '/suppliers?group=demo', { title: /supplier map/i, h1: 'Companies' });
   await visit(page, '/changes?week=2026-W40', { title: /What changed/, h1: /changed/i });

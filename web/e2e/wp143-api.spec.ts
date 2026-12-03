@@ -37,7 +37,7 @@ test('a buyer withheld as a private person says so, and one removed on request k
   await expect(main).not.toContainText('on request');
   expect(await page.locator('meta[name="robots"]').getAttribute('content')).toContain('noindex');
   await page.goto('/buyers/779002-x');
-  await expect(page.locator('main')).toContainText('removed from DefenceGate on request');
+  await expect(page.locator('main')).toContainText('removed from DefenceGate Hub on request');
 });
 
 /** The fake API is on the site's port + 910 (playwright.config.ts: site E2E_PORT + 100, API E2E_PORT + 1010). */

@@ -40,7 +40,7 @@ test('the page title is the h1 of the book, 40/48 (32/40 on a phone), and the le
 });
 
 test('text-h4 is defined: the three questions on the home page are headings, not plain text', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   // WP-117: the questions are the headings of the three tiles
   const h = page.getByRole('heading', { name: 'What is open?', exact: true }).first();
   await expect(h).toBeVisible();
@@ -142,7 +142,7 @@ test('list cards are compact: a call card at most 260 px and a tender card at mo
 test('the facts of a call page are a hairline grid of at most three columns', async ({ page }) => {
   await visit(page, '/funding', { title: /funding/i, h1: /funding/i });
   const href = await page.locator('a[href^="/funding/"]:not([href*="export"])').first().getAttribute('href');
-  await visit(page, href!, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href!, { title: /DefenceGate Hub/, h1: /.+/ });
   // WP-150: the Key facts card's grid (the page head now has a row of four short facts, the profile-head layout of a buyer page, first)
   const cols = await page.getByLabel('Key facts').locator('dl.facts-grid').first().evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
   expect(cols).toBeLessThanOrEqual(3);

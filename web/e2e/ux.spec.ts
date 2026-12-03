@@ -40,7 +40,7 @@ const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 700;
 test('U4: the form of a call page starts from the saved profile and summarises its lines', async ({ page }) => {
   await mockApis(page);
   await saveProfile(page, PROFILE);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const form = page.getByRole('form', { name: 'Check your company against this call' });
   await expect(form.getByLabel('Where is your organisation established?')).toHaveValue('ES');
   await expect(form.getByLabel('What kind of organisation?')).toHaveValue('sme');
@@ -60,7 +60,7 @@ test('U4: the form of a call page starts from the saved profile and summarises i
 test('U4: without a profile the form is empty and says so', async ({ page }) => {
   await mockApis(page);
   await saveProfile(page, null);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const form = page.getByRole('form', { name: 'Check your company against this call' });
   await expect(form.getByLabel('Where is your organisation established?')).toHaveValue('');
   await expect(form.getByText('Your answers stay in this page. Nothing is sent or saved.')).toBeVisible();
@@ -69,7 +69,7 @@ test('U4: without a profile the form is empty and says so', async ({ page }) => 
 test('U5: "no consortium" beside a minimum of four countries is shown as unclear, never as a bare "No"', async ({ page }) => {
   await mockApis(page);
   await saveProfile(page, null);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const row = page.locator('section[aria-labelledby="can-you-apply-"] dl > div').filter({ has: page.getByText('Consortium required', { exact: true }) });
   await expect(row).toContainText('The document is unclear, read it: it says no consortium is required and also asks for at least 4 countries.');
   await expect(row.getByText('No', { exact: true })).toHaveCount(0);
@@ -79,7 +79,7 @@ test('U5: "no consortium" beside a minimum of four countries is shown as unclear
 test('U13: a footnote number glued to a word in a quoted sentence is not shown', async ({ page }) => {
   await mockApis(page);
   await saveProfile(page, null);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   await expect(page.getByText('Small mid-caps up to 499 staff may apply under Horizon Europe rules.')).toBeVisible();
   await expect(page.getByText(/Europe202/)).toHaveCount(0);
 });
@@ -87,7 +87,7 @@ test('U13: a footnote number glued to a word in a quoted sentence is not shown',
 test('U14: a long call page has an index of its parts at the top, and each link goes to its part', async ({ page }) => {
   await mockApis(page);
   await saveProfile(page, null);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   const index = page.getByRole('navigation', { name: 'On this page' });
   await expect(index).toBeVisible();
   for (const name of ['Who can apply', 'Can you apply?', 'Terms', 'Source']) await expect(index.getByRole('link', { name })).toBeVisible();
@@ -110,7 +110,7 @@ test('U6: the partner list of a call with no category says "whole programme" bef
       source: { readAt: '2026-10-17T12:00:00Z', sources: ['CORDIS, European Commission'], licence: 'Commission Decision 2011/833/EU' },
     }),
   }));
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   await page.getByRole('button', { name: 'Show organisations from earlier projects' }).click();
   await expect(page.getByText(/names no capability category, so this list is compared with the whole programme/)).toBeVisible();
   await expect(page.getByText(/Start with your country/)).toBeVisible();
@@ -146,7 +146,7 @@ test('U7: the answers can be saved to a file and loaded back, and a block that i
   await visit(page, '/readiness', { title: /readiness check/i, h1: 'Readiness check' });
   await openKeep(page);
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download my answers' }).click()]);
-  expect(download.suggestedFilename()).toBe('defencegate-answers-client-one.json');
+  expect(download.suggestedFilename()).toBe('defencegatehub-answers-client-one.json');
   const block = readFileSync(await download.path(), 'utf8');
   expect(JSON.parse(block).country).toBe('ES');
 
@@ -315,9 +315,9 @@ test('U12: the digest says what "new" means', async ({ page }) => {
 // ---------------------------------------------------------------- U15, U16: home and the menu
 
 test('U15: the home page names the three parts in the first screen', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: /Win, partner, qualify\./ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /Win, partner, qualify\./ });
   // WP-117 (owner's option A, 25 Oct 2026): the three parts are the three question tiles right under the search, in the first
-  // screen; the "Three questions, three parts" block they replace and "Why DefenceGate" (now on /about) left home.
+  // screen; the "Three questions, three parts" block they replace and "Why DefenceGate Hub" (now on /about) left home.
   const parts = page.getByRole('list', { name: 'What do you want to know?' });
   await expect(parts).toBeVisible();
   for (const name of ['What is open?', 'Who is already in?', 'Can I take part?']) await expect(parts.getByRole('heading', { name, exact: true })).toBeVisible();
@@ -331,13 +331,13 @@ test('U15: the home page names the three parts in the first screen', async ({ pa
   expect(path, 'the consortium path in the first screen').toBeLessThan(page.viewportSize()!.height);
   expect(top, 'right after the consortium path').toBeGreaterThan(path);
   expect(top, 'before the closing lists').toBeLessThan(await at('Tenders closing soon'));
-  await expect(page.getByRole('heading', { name: 'Why DefenceGate' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Why DefenceGate Hub' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'What is in here' })).toHaveCount(0);
 });
 
 test('U16: a small menu opens from a button that says it is open, and closes with Escape', async ({ page }) => {
   test.skip(isMobile(page), 'the bar menus are the desktop navigation');
-  await visit(page, '/', { title: /DefenceGate/, h1: /Win, partner, qualify\./ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /Win, partner, qualify\./ });
   const nav = page.getByRole('navigation', { name: 'Main' });
   // WP-117: the Companies group is now Partners, a button only (its label is no page's h1)
   const toggle = nav.getByRole('button', { name: 'Partners', exact: true });
@@ -352,7 +352,7 @@ test('U16: a small menu opens from a button that says it is open, and closes wit
 
 test('U16: the mobile menu opens with focus on its first field (the search, WP-86) and Escape returns it to the button', async ({ page }) => {
   test.skip(!isMobile(page), 'the mobile menu is below md');
-  await visit(page, '/', { title: /DefenceGate/, h1: /Win, partner, qualify\./ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /Win, partner, qualify\./ });
   const button = page.getByRole('button', { name: 'Open menu' });
   await button.click();
   const menu = page.getByRole('navigation', { name: 'Main menu' });

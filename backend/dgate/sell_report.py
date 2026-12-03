@@ -511,7 +511,7 @@ STEPS: tuple[tuple[str, str, str], ...] = (
                            "dictionary: a group code (such as 34300000) finds more than a narrow one."),
     ("broad", "Days 1-30", "Your CPV codes match too many notices for one report. Choose narrower codes and generate it again."),
     ("buyers", "Days 1-30", "Read the newest notices of the buyers in section 2, starting with {buyers}, and follow them on "
-                            "DefenceGate so new tenders under your codes reach you."),
+                            "DefenceGate Hub so new tenders under your codes reach you."),
     ("open", "Days 1-30", "Open the {n} tenders in section 4 and read their documents before the first deadline ({deadline})."),
     ("calls", "Days 1-30", "Check the {n} open funding calls in section 4 against their call documents: who may apply, and the "
                            "consortium they ask for."),

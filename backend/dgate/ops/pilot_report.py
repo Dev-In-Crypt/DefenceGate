@@ -416,7 +416,7 @@ def section_gaps(call: dict[str, Any], projects: list[dict[str, Any]], members: 
     else:
         parts.append("<p>No comparable project to describe.</p>")
     if members is None:
-        parts.append("<p>No consortium was given. Name its members (their DefenceGate organisation pages) for a gap check against the "
+        parts.append("<p>No consortium was given. Name its members (their DefenceGate Hub organisation pages) for a gap check against the "
                      "call and the comparable projects.</p>")
     else:
         parts.append("<h3>The consortium</h3><table class=\"list\"><tr><th>Member</th><th>Country</th><th>EU projects</th>"
@@ -481,10 +481,10 @@ def render(call: dict[str, Any], body: list[str], today: date) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><style>{CSS}</style></head>
 <body><main class="report">
-<header><p class="meta">DefenceGate pilot report · {e(call.get('topicId'))}</p><h1>{e(call['title'])}</h1>
+<header><p class="meta">DefenceGate Hub pilot report · {e(call.get('topicId'))}</p><h1>{e(call['title'])}</h1>
 <p><b>{e(DISCLAIMER)}</b></p></header>
 {chr(10).join(body)}
-<footer>Pilot report, prepared by DefenceGate on {today.day} {today:%B %Y}.</footer>
+<footer>Pilot report, prepared by DefenceGate Hub on {today.day} {today:%B %Y}.</footer>
 </main></body></html>
 """
 

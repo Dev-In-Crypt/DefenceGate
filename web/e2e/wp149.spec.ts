@@ -11,7 +11,7 @@ const top = (page: Page, sel: string) => page.locator(sel).first().evaluate((el)
 
 test('home: the search takes the whole width of the hero, with its label 8 px above it, on the first screen', async ({ page }) => {
   await page.setViewportSize(isMobile(page) ? { width: 375, height: 812 } : { width: 1440, height: 900 });
-  await visit(page, '/', { title: /DefenceGate/, h1: 'Win, partner, qualify.' });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: 'Win, partner, qualify.' });
   const m = await page.evaluate(() => {
     const hero = document.querySelector('section[aria-labelledby="hero"]')!.getBoundingClientRect();
     const input = document.getElementById('home-search')!;

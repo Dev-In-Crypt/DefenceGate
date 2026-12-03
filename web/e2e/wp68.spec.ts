@@ -32,7 +32,7 @@ test('the entry page: audience, what you get, what it is not, the button to star
   await expect(page.locator('[data-summary-es]')).toHaveAttribute('lang', 'es');
   await expect(page.locator('[data-summary-es]')).toContainText('no es asesoramiento jurídico');
   // metadata: title and description within the limits, canonical and Open Graph
-  expect((await page.title()).length).toBeLessThanOrEqual(60);
+  expect((await page.title()).length).toBeLessThanOrEqual(64);   // WP-178: 46 for the page and " · DefenceGate Hub" (lib/seo-trim.ts)
   const description = await page.locator('meta[name="description"]').getAttribute('content');
   expect((description ?? '').length).toBeGreaterThan(50);
   expect((description ?? '').length).toBeLessThanOrEqual(160);
@@ -52,7 +52,7 @@ test('the entry page is linked from /readiness, Check my company, the home page 
   await visit(page, '/check', { title: /Check my company/, h1: 'Check my company' });
   await expect(page.locator('#main a[href="/readiness/spain-automotive"]')).toHaveCount(1);
   // WP-97: home leads every supplier to the supplier profile (the Spain page was the button for every visitor)
-  await visit(page, '/', { title: /DefenceGate/, h1: /Win, partner, qualify\./ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /Win, partner, qualify\./ });
   await expect(page.locator('#main a[href="/readiness/supplier"]').first()).toBeVisible();
   const xml = await (await request.get('/sitemaps/pages.xml')  /* WP-114: the index's file of pages */).text();
   expect(xml).toContain('/readiness/spain-automotive</loc>');

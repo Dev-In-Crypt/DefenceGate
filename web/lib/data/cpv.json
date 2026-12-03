@@ -2,7 +2,7 @@
  "_source": "Common Procurement Vocabulary (CPV 2008), Commission Regulation (EC) No 213/2008. Publications Office of the European Union, EU Vocabularies, dataset http://publications.europa.eu/resource/dataset/cpv (codelist cpv.gc, English names, as published in the OP-TED eForms SDK repository).",
  "_licence": "Reuse of Publications Office data is authorised under Commission Decision 2011/833/EU on the reuse of Commission documents; the source is acknowledged here and on the CPV finder page.",
  "_retrieved": "2026-10-12",
- "_note": "Selection made by DefenceGate: every division; all of division 35; the defence-adjacent codes 45216200, 50640000, 75220000, 75221000; the groups (3-digit level) of common supply divisions 18, 30, 31, 32, 34, 38, 42, 44, 48, 50, 60, 71, 72, 73, 79. Titles are verbatim from the source; none is written by us. The full vocabulary has 9,454 codes.",
+ "_note": "Selection made by DefenceGate Hub: every division; all of division 35; the defence-adjacent codes 45216200, 50640000, 75220000, 75221000; the groups (3-digit level) of common supply divisions 18, 30, 31, 32, 34, 38, 42, 44, 48, 50, 60, 71, 72, 73, 79. Titles are verbatim from the source; none is written by us. The full vocabulary has 9,454 codes.",
  "codes": {
   "03000000": "Agricultural, farming, fishing, forestry and related products",
   "09000000": "Petroleum products, fuel, electricity and other sources of energy",

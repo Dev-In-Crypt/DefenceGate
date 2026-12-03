@@ -256,7 +256,7 @@ def test_the_alert_mail_as_the_catcher_writes_it(client, sent, conn, accounts_op
     assert run_digests(conn)["mails"] == 1
     [eml] = list(tmp_path.glob("*.eml"))
     msg = email.message_from_bytes(eml.read_bytes(), policy=policy.default)
-    assert msg["To"] == "ann@example.com" and msg["Subject"] == "DefenceGate: 1 new for your saved searches"
+    assert msg["To"] == "ann@example.com" and msg["Subject"] == "DefenceGate Hub: 1 new for your saved searches"
     text = msg.get_body(("plain",)).get_content()
     html = msg.get_body(("html",)).get_content()
     line = f"ends {(TODAY + timedelta(days=45)).isoformat()} (stated end date)"

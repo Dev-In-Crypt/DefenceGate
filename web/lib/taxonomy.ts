@@ -6,7 +6,7 @@ export const COUNTRIES: Record<CountryCode, string> = {
   FI: 'Finland', DE: 'Germany', IT: 'Italy', NL: 'Netherlands',
 };
 
-/** Countries DefenceGate's audience is based in (landing page marketing copy, not funder countries). */
+/** Countries DefenceGate Hub's audience is based in (landing page marketing copy, not funder countries). */
 export const AUDIENCE_COUNTRIES: string[] = ['PL', 'LT', 'LV', 'EE', 'RO', 'CZ', 'ES', 'PT', 'UA'];
 const AUDIENCE_NAMES: Record<string, string> = {
   PL: 'Poland', LT: 'Lithuania', LV: 'Latvia', EE: 'Estonia', RO: 'Romania', CZ: 'Czechia', ES: 'Spain', PT: 'Portugal', UA: 'Ukraine',

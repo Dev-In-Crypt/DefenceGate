@@ -12,7 +12,7 @@ export const revalidate = 3600;
 /** WP-153: the data API, described. Not linked from the menus and not indexed until the owner opens keys (DGATE_API_KEYS_OPEN). */
 export const metadata: Metadata = buildMetadata({
   title: 'Data API: defence notices and their archive',
-  description: 'What the DefenceGate data API gives: the defence procurement notices and every version of each, read with a key. Licence on request.',
+  description: 'What the DefenceGate Hub data API gives: the defence procurement notices and every version of each, read with a key. Licence on request.',
   path: '/api',
   noindex: true,
 });

@@ -422,7 +422,7 @@ export default async function TenderDetailPage({ params }: Props) {
         )}
 
         <Panel title="Version history">
-          {/* WP-103: the count is of the versions listed; DefenceGate's own corrections are counted apart, under it (persona p10: "3 versions observed" over one) */}
+          {/* WP-103: the count is of the versions listed; DefenceGate Hub's own corrections are counted apart, under it (persona p10: "3 versions observed" over one) */}
           <p className="m-0 text-small text-ink-muted" data-version-count>{versionCountLine(ownVersions.length, corrections.length)}</p>
           <AboutData summary="What counts as a new version">
             <p className="m-0">
@@ -438,7 +438,7 @@ export default async function TenderDetailPage({ params }: Props) {
               <ul className="m-0 flex list-none flex-col gap-1 p-0 text-small" data-correction-lines>
                 {correctionLines(corrections).map((line, i) => <li key={i} className="min-w-0 break-words">{line}</li>)}
               </ul>
-              <Details summary={`${corrections.length} ${corrections.length === 1 ? 'correction' : 'corrections'} by DefenceGate, not changes by the publisher`}>
+              <Details summary={`${corrections.length} ${corrections.length === 1 ? 'correction' : 'corrections'} by DefenceGate Hub, not changes by the publisher`}>
                 <VersionTimeline versions={corrections} />
               </Details>
             </div>

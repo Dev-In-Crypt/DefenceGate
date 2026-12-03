@@ -122,8 +122,8 @@ SEARCH_RESULTS = 100           # how many newest matches are read to count the n
 # asks again (the form carries the versions it shows) and /me says `termsCurrent: false` for
 # an account that accepted an older one. Keep in step with web/app/(public)/terms and privacy,
 # and keep a dated copy of the text in docs/legal/versions/.
-TERMS_VERSION = "2.2"          # published 26 October 2026 (WP-140)
-PRIVACY_VERSION = "1.10"       # published 15 November 2026 (WP-169 visit statistics, section 3; 1.9 section 12 outreach)
+TERMS_VERSION = "2.3"          # published 3 December 2026 (WP-178: the name DefenceGate Hub; 2.2 by WP-140)
+PRIVACY_VERSION = "1.11"       # published 3 December 2026 (WP-178: the name DefenceGate Hub; 1.10 visit statistics, section 3)
 # WP-123: the first privacy notice that describes accounts with a password (published as 1.7,
 # docs/legal/versions/privacy-v1.7-2026-10-26.md). Accounts stay closed while the published one is
 # older, whatever the mail relay says: nobody is asked for a password the notice says we do not use.
@@ -772,23 +772,23 @@ def _new_session(conn, user_id, is_new: bool) -> dict[str, Any]:
 
 
 MAILS = {
-    "verify": ("Confirm your DefenceGate account",
-               "Confirm your e-mail address to finish creating your DefenceGate account. The link works "
+    "verify": ("Confirm your DefenceGate Hub account",
+               "Confirm your e-mail address to finish creating your DefenceGate Hub account. The link works "
                "once and expires in 24 hours:\n\n{link}\n\n"
                "If you did not create an account, ignore this message. An account that is not "
                "confirmed is deleted within two days."),
-    "already": ("You already have a DefenceGate account",
-                "Someone, probably you, tried to create a DefenceGate account with this address. "
+    "already": ("You already have a DefenceGate Hub account",
+                "Someone, probably you, tried to create a DefenceGate Hub account with this address. "
                 "There already is one. Sign in at:\n\n{site}/signin\n\n"
                 "If you do not remember the password, set a new one at {site}/reset.\n\n"
                 "If it was not you, ignore this message. Nothing has changed."),
-    "reset": ("Set a new DefenceGate password",
-              "To set a new password for your DefenceGate account, open this link. It works once and "
+    "reset": ("Set a new DefenceGate Hub password",
+              "To set a new password for your DefenceGate Hub account, open this link. It works once and "
               "expires in one hour:\n\n{link}\n\n"
               "Setting a new password signs out every browser signed in to the account.\n\n"
               "If you did not ask for this, ignore this message. Your password stays as it is."),
-    "changed": ("Your DefenceGate password was changed",
-                "The password of your DefenceGate account was just changed, and every other browser "
+    "changed": ("Your DefenceGate Hub password was changed",
+                "The password of your DefenceGate Hub account was just changed, and every other browser "
                 "signed in to it was signed out.\n\n"
                 "If this was not you, set a new password at once at {site}/reset."),
 }

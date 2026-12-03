@@ -128,7 +128,7 @@ test('a call page without a profile shows the way to the readiness check and no 
   await page.route('**/api/readiness/assess', async (route) => { assessed += 1; await route.abort(); });
   await saveProfile(page, null);
   const href = await firstEdfCall(page);
-  await visit(page, href, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href, { title: /DefenceGate Hub/, h1: /.+/ });
   await expect(page.getByRole('heading', { name: 'Your readiness for this call' })).toBeVisible();
   const start = page.getByRole('link', { name: 'Start the readiness check' });
   await expect(start).toHaveAttribute('href', '/readiness');
@@ -161,7 +161,7 @@ test('a call page with a profile shows the document rules, the programme rules a
   });
   await saveProfile(page, UA_SMALL);
   const href = await firstEdfCall(page);
-  await visit(page, href, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href, { title: /DefenceGate Hub/, h1: /.+/ });
   const section = page.getByRole('region', { name: 'Your readiness for this call' });
   await expect(section.getByText(/The programme’s rules allow you once the missing steps are done/)).toBeVisible();
   await expect(section.getByRole('heading', { name: /This call’s rules and its programme’s, against your profile/ })).toBeVisible();
@@ -209,7 +209,7 @@ test('partner suggestions load on request, are ranked with their evidence, and f
   const asked = await mockPartners(page);
   await saveProfile(page, null);
   const href = await firstEdfCall(page);
-  await visit(page, href, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href, { title: /DefenceGate Hub/, h1: /.+/ });
   await expect(page.getByRole('heading', { name: 'Partners from earlier projects' })).toBeVisible();
   expect(asked, 'nothing is fetched until the visitor asks').toHaveLength(0);
   await page.getByRole('button', { name: 'Show organisations from earlier projects' }).click();
@@ -235,7 +235,7 @@ test('with a profile the partner list loads by itself with nothing about the pro
   });
   await saveProfile(page, ES_SMALL);
   const href = await firstEdfCall(page);
-  await visit(page, href, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href, { title: /DefenceGate Hub/, h1: /.+/ });
   const links = page.getByRole('link', { name: /^(Alpha SA|Charlie SL)$/ });
   await expect(links).toHaveCount(2);
   // the API's own order, and no country in the request: the profile stays in the browser until the visitor chooses
@@ -262,7 +262,7 @@ test('a call that names no capability category says the list is the whole progra
   await mockPartners(page, wide);
   await saveProfile(page, null);
   const href = await firstEdfCall(page);
-  await visit(page, href, { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, href, { title: /DefenceGate Hub/, h1: /.+/ });
   await page.getByRole('button', { name: 'Show organisations from earlier projects' }).click();
   await expect(page.getByText(/names no capability category, so this list is compared with the whole programme/)).toBeVisible();
   await expect(page.getByText(/Choose a country first/)).toBeVisible();
@@ -273,7 +273,7 @@ test('a call that names no capability category says the list is the whole progra
 });
 
 test('the home page names the three parts', async ({ page }) => {
-  await visit(page, '/', { title: /DefenceGate/, h1: /Win, partner, qualify\./ });
+  await visit(page, '/', { title: /DefenceGate Hub/, h1: /Win, partner, qualify\./ });
   // WP-117 (owner's option A, 25 Oct 2026): the "Three questions, three parts" block became the three question tiles
   await expect(page.getByRole('region', { name: 'Three questions' })).toBeVisible();
   for (const name of ['What is open?', 'Who is already in?', 'Can I take part?']) {

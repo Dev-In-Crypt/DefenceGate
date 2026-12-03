@@ -120,7 +120,7 @@ test('the call CSV has who may apply, the regime, Ukraine and the minimum consor
 test('a call page with its rules prints on at most two A4 pages', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one print run');
   await quiet(page);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('[data-print-note]')).toBeVisible();
   const pdf = await page.pdf({ format: 'A4', printBackground: false });

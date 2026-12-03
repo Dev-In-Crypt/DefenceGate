@@ -470,7 +470,7 @@ function Keep({ profile, onImport, onProblem }: { profile: Profile; onImport: (p
     const a = document.createElement('a');
     const who = profile.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
     a.href = url;
-    a.download = `defencegate-answers${who ? `-${who}` : ''}.json`;
+    a.download = `defencegatehub-answers${who ? `-${who}` : ''}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

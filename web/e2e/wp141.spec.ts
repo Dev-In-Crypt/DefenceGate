@@ -38,7 +38,7 @@ async function serve(page: Page) {
 
 test('a saved company profile: the row "Who may apply" says the rule that blocks, in a sentence, in every box', async ({ page }) => {
   await serve(page);
-  await visit(page, CALL, { title: /DefenceGate/, h1: /additive manufacturing/i });
+  await visit(page, CALL, { title: /DefenceGate Hub/, h1: /additive manufacturing/i });
 
   // the first screen ("Can I apply?", the saved profile's verdict)
   const top = page.locator('[data-apply-summary] [data-profile-verdict]');

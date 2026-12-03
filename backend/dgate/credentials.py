@@ -44,7 +44,7 @@ COMMON_FILE = Path(__file__).resolve().parents[1] / "seeds" / "common_passwords.
 
 TOTP_STEP = 30
 TOTP_DIGITS = 6
-TOTP_ISSUER = "DefenceGate"
+TOTP_ISSUER = "DefenceGate Hub"
 RECOVERY_CODES = 10
 _RECOVERY_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"      # no 0/o, 1/l/i
 
@@ -131,7 +131,7 @@ def totp_step(secret: bytes, code: str, at: float, last_step: int | None) -> int
 
 def otpauth_uri(secret: bytes, account: str) -> str:
     label = quote(f"{TOTP_ISSUER}:{account}")
-    return (f"otpauth://totp/{label}?secret={b32(secret)}&issuer={TOTP_ISSUER}"
+    return (f"otpauth://totp/{label}?secret={b32(secret)}&issuer={quote(TOTP_ISSUER)}"
             f"&algorithm=SHA1&digits={TOTP_DIGITS}&period={TOTP_STEP}")
 
 

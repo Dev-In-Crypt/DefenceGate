@@ -50,7 +50,7 @@ test('subscribe to this search: the calendar and the feed hold the list’s noti
   expect(feed.status()).toBe(200);
   const body = await feed.text();
   for (const m of body.matchAll(/<title type="text">([^<]*)<\/title>/g)) {
-    if (/^DefenceGate/.test(m[1])) continue;
+    if (/^DefenceGate Hub/.test(m[1])) continue;
     expect(m[1]).not.toMatch(/Laboratory|Cleaning|Fuel|Road transport|housings/);
   }
 });
@@ -119,11 +119,11 @@ test('a tender page: the subject, the documents, the copy in another source, our
   await expect(page).toHaveURL(/\/tenders\/3-dostawa/);
   await visit(page, '/tenders/11-fuel-supply-framework', { title: /fuel supply/i, h1: /fuel supply/i });
   const fold = page.locator('[data-corrections] details');
-  await expect(fold.locator('summary')).toContainText('2 corrections by DefenceGate, not changes by the publisher');
+  await expect(fold.locator('summary')).toContainText('2 corrections by DefenceGate Hub, not changes by the publisher');
   expect(await fold.evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false);
-  await expect(page.getByText('Corrected by DefenceGate on').first()).toBeHidden();
+  await expect(page.getByText('Corrected by DefenceGate Hub on').first()).toBeHidden();
   await fold.locator('summary').click();
-  await expect(page.getByText('Corrected by DefenceGate on').first()).toBeVisible();
+  await expect(page.getByText('Corrected by DefenceGate Hub on').first()).toBeVisible();
   await shot(page, 'tender-corrections');
 });
 

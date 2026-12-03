@@ -43,9 +43,9 @@ async function build(request: Request): Promise<Response> {
   const events = [...data.entries, ...data.upcoming].sort(
     (a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime() || a.key.localeCompare(b.key));
   const chosen = filterEntries(events, p);
-  // WP-100: the calendar's name in the app is its search ("DefenceGate tender deadlines: radar, DE+PL")
+  // WP-100: the calendar's name in the app is its search ("DefenceGate Hub tender deadlines: radar, DE+PL")
   // (a funding calendar keeps its name: the funding feeds are WP-99's)
-  const name = feedName(kind === 'tenders' ? 'DefenceGate tender deadlines' : 'DefenceGate deadlines', { ...p.tender, country: countries });
+  const name = feedName(kind === 'tenders' ? 'DefenceGate Hub tender deadlines' : 'DefenceGate Hub deadlines', { ...p.tender, country: countries });
   return new Response(buildIcs(chosen, hour, {
     name,
     tendersBeyond: data.tendersTotal - data.tendersHeld, longRunning: kind === 'funding' ? 0 : data.longRunning,
@@ -53,7 +53,7 @@ async function build(request: Request): Promise<Response> {
   }), {
     headers: {
       'content-type': 'text/calendar; charset=utf-8',
-      'content-disposition': 'inline; filename="defencegate-deadlines.ics"',
+      'content-disposition': 'inline; filename="defencegatehub-deadlines.ics"',
       'cache-control': `public, max-age=${CALENDAR_MAX_AGE_S}`,
       // how many events the file holds of how many the filters give: equal unless a cap cut it (the description says so too)
       'x-dg-events': `${Math.min(chosen.length, ICS_MAX_EVENTS)} of ${chosen.length}`,

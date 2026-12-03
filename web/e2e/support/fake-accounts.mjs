@@ -55,7 +55,7 @@ function route(method, path, headers, body, query) {
   if (method === 'POST' && path === '/v1/account/me/totp/setup') {
     if (!signedIn) return [401, { error: 'unauthenticated' }];
     if (body.password !== PASSWORD) return [403, { error: 'wrong_password' }];
-    return [200, { secret: 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP', uri: 'otpauth://totp/DefenceGate:ann%40example.test?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP' }];
+    return [200, { secret: 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP', uri: 'otpauth://totp/DefenceGate%20Hub:ann%40example.test?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP' }];
   }
   if (method === 'POST' && path === '/v1/account/me/totp/enable') {
     if (!signedIn) return [401, { error: 'unauthenticated' }];

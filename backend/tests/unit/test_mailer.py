@@ -1,5 +1,5 @@
 """WP-123: the mailer. Plain text with an HTML alternative made from it (no tracking), sender
-name DefenceGate, TLS required for any relay not on this host, a health check that sends
+name DefenceGate Hub, TLS required for any relay not on this host, a health check that sends
 nothing, and the development catcher that writes .eml files (never in production). Every
 relay here is the local catcher on 127.0.0.1: no network."""
 
@@ -54,7 +54,7 @@ def test_the_html_part_is_the_text_escaped_with_its_links_unchanged():
 def test_a_message_is_text_and_html_from_defencegate(env):
     env(DGATE_SMTP_FROM="no-reply@example.test")
     msg = mailer.build_message("ann@example.com", "Confirm", TEXT)
-    assert msg["From"] == "DefenceGate <no-reply@example.test>"
+    assert msg["From"] == "DefenceGate Hub <no-reply@example.test>"
     assert msg.get_content_type() == "multipart/alternative"
     kinds = [p.get_content_type() for p in msg.iter_parts()]
     assert kinds == ["text/plain", "text/html"]
@@ -102,11 +102,11 @@ def test_send_mail_delivers_both_parts_through_the_relay(env):
     with MailCatcher() as relay:
         env(DGATE_SMTP_HOST="127.0.0.1", DGATE_SMTP_PORT=str(relay.port), DGATE_SMTP_SECURITY="none",
             DGATE_SMTP_FROM="no-reply@example.test")
-        assert mailer.send_mail("ann@example.com", "Confirm your DefenceGate account", TEXT) is True
+        assert mailer.send_mail("ann@example.com", "Confirm your DefenceGate Hub account", TEXT) is True
     (got,) = relay.box
     assert got["rcpt"] == ["ann@example.com"]
     msg = got["message"]
-    assert msg["From"] == "DefenceGate <no-reply@example.test>"
+    assert msg["From"] == "DefenceGate Hub <no-reply@example.test>"
     assert [p.get_content_type() for p in msg.iter_parts()] == ["text/plain", "text/html"]
 
 

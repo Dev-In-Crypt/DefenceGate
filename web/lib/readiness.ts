@@ -49,7 +49,7 @@ export function statusWords(status: VerificationStatus, origin: 'primary' | 'not
     if (origin === 'call_document') return 'Verified: the sentence was checked against the Commission’s call document named in the reference, not against the Official Journal.';
     return origin === 'primary'
       ? 'Verified: the text was checked against the Official Journal text of the regulation.'
-      : 'Marked verified in the DefenceGate research notes when they were written (7 September 2026); not checked again on this site.';
+      : 'Marked verified in the DefenceGate Hub research notes when they were written (7 September 2026); not checked again on this site.';
   }
   if (status === 'S') return 'Seen in search results, not fetched directly.';
   return 'Unverified: a lead to check, not a fact.';
@@ -179,7 +179,7 @@ export function originWords(s: RSource): string {
   if (s.origin === 'call_document') return 'Quoted from the Commission’s call document named in the reference; the Official Journal text does not say it.';
   return s.origin === 'primary'
     ? 'Quoted from the Official Journal text of the regulation.'
-    : 'Quoted from the DefenceGate research notes of 7 September 2026; the primary page was not re-read for this line.';
+    : 'Quoted from the DefenceGate Hub research notes of 7 September 2026; the primary page was not re-read for this line.';
 }
 
 export function isoDay(value: string): string {

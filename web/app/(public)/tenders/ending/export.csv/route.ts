@@ -27,7 +27,7 @@ export async function GET(request: Request): Promise<Response> {
     status: 200,
     headers: {
       'content-type': 'text/csv; charset=utf-8',
-      'content-disposition': `attachment; filename="defencegate-contracts-ending-${f.within}m-${r.data.from}.csv"`,
+      'content-disposition': `attachment; filename="defencegatehub-contracts-ending-${f.within}m-${r.data.from}.csv"`,
       'x-content-type-options': 'nosniff',
       ...NO_STORE,
     },

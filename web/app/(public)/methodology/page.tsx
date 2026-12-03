@@ -11,7 +11,7 @@ import { ContentPage, ContentSection, PageSection } from '@/components/dg/conten
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
-  title: 'How DefenceGate collects and classifies',
+  title: 'How DefenceGate Hub collects and classifies',
   description: 'How notices are collected, normalised, classified as defence or dual-use, linked across sources and versioned, and what the limits of that are.',
   path: '/methodology',
 });

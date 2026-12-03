@@ -56,13 +56,13 @@ test('T17: a card names a code by its own title, never by the title of its divis
 
 test('T11: the source stamp is labelled for what it is', async ({ page }) => {
   // Three versions: the source changed the notice.
-  await visit(page, '/tenders/1-framework-agreement-machined-aluminium-housings', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/tenders/1-framework-agreement-machined-aluminium-housings', { title: /DefenceGate Hub/, h1: /.+/ });
   // (The page also lists related notices as cards; the label of the notice itself is the one in its source panel.)
   const stamp = (label: string) => page.locator('dt', { hasText: label });
   await expect(stamp('Last change seen at the source')).toHaveCount(1);
   await expect(stamp('First seen by us')).toHaveCount(0);
   // One version: no change seen, the stamp is when we first collected it.
-  await visit(page, '/tenders/2-workshop-consumables-supply', { title: /DefenceGate/, h1: /.+/ });
+  await visit(page, '/tenders/2-workshop-consumables-supply', { title: /DefenceGate Hub/, h1: /.+/ });
   await expect(stamp('First seen by us')).toHaveCount(1);
   await expect(stamp('Last change seen at the source')).toHaveCount(0);
   // The list cards say the same.
@@ -126,13 +126,13 @@ test('T16 / T18: a monthly source is not stale after three days, and a partial r
 test('T14: a buyer page lists the open tenders its "Open now" counts', async ({ page }) => {
   // Demo buyer 4 has two open core notices and one open supply notice; "Open now" counts the list's default scope (WP-96: it
   // counted core), so the list must too. The cell's number is its first figure (a line under it names the core ones).
-  await visit(page, '/buyers/4-demo-defence-materiel-organisation', { title: /DefenceGate|Demo/, h1: /.+/ });
+  await visit(page, '/buyers/4-demo-defence-materiel-organisation', { title: /DefenceGate Hub|Demo/, h1: /.+/ });
   const openNow = Number((await page.locator('dt', { hasText: 'Open now' }).locator('xpath=following-sibling::dd[1]').locator('.tabular-nums').first().innerText()).replace(/\D/g, ''));
   expect(openNow).toBeGreaterThan(0);
   const listed = page.locator('section[aria-labelledby="open-tenders"] article');
   await expect(listed).toHaveCount(openNow);
   // The planned notice of a buyer is in "Tenders in archive", so it has a section (demo buyer 3).
-  await visit(page, '/buyers/3-demo-logistics-and-support-command', { title: /DefenceGate|Demo/, h1: /.+/ });
+  await visit(page, '/buyers/3-demo-logistics-and-support-command', { title: /DefenceGate Hub|Demo/, h1: /.+/ });
   await expect(page.getByRole('heading', { name: 'Planned tenders' })).toBeVisible();
   const total = Number((await page.locator('dt', { hasText: 'Tenders in archive' }).locator('xpath=following-sibling::dd[1]').innerText()).replace(/\D/g, ''));
   const open = await page.locator('section[aria-labelledby="open-tenders"] article').count();

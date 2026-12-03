@@ -15,8 +15,8 @@ import { JsonLd } from '@/components/dg/feedback';
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About DefenceGate',
-  description: 'DefenceGate is an independent information service that makes public defence and dual-use procurement and funding notices easier to find, read and verify.',
+  title: 'About DefenceGate Hub',
+  description: 'DefenceGate Hub is an independent information service that makes public defence and dual-use procurement and funding notices easier to find, read and verify.',
   path: '/about',
 });
 
@@ -44,7 +44,7 @@ export default async function AboutPage() {
     <ContentPage
       toc
       crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }]}
-      title="About DefenceGate"
+      title="About DefenceGate Hub"
       lead="Public notices about defence and dual-use work are spread over many portals, formats and languages. We bring them into one place and make them easy to check."
     >
       {/* WP-117: the home page's structured data keeps its four questions; this page's carries the others */}
@@ -54,12 +54,12 @@ export default async function AboutPage() {
           A supplier who wants to work for European defence buyers has to watch TED, national portals and funding programmes, each with its own layout, language and search. Deadlines move. Values are corrected. Notices appear on one portal and again on another.
         </p>
         <p className="m-0 text-body text-ink-muted">
-          DefenceGate collects those public notices, puts them side by side, links the same notice across sources where it can and keeps a version history of the changes it observes, so the people who bid, advise and write grant applications spend their time on the work and not on the searching.
+          DefenceGate Hub collects those public notices, puts them side by side, links the same notice across sources where it can and keeps a version history of the changes it observes, so the people who bid, advise and write grant applications spend their time on the work and not on the searching.
         </p>
       </ContentSection>
 
       {/* WP-117: moved from the home page, unchanged */}
-      <PageSection title="Why DefenceGate" id="why">
+      <PageSection title="Why DefenceGate Hub" id="why">
         <BenefitGrid items={benefits(portals.names)} />
       </PageSection>
 
@@ -73,7 +73,7 @@ export default async function AboutPage() {
 
       <ContentSection title="Who is behind it">
         <p className="m-0 text-body text-ink-muted">
-          DefenceGate is built and run by a small independent team. We are not part of, paid by or endorsed by any contracting authority, ministry, programme or the European Union. The legal provider is named in the <Link href="/imprint" className="font-semibold">imprint</Link>.
+          DefenceGate Hub is built and run by a small independent team. We are not part of, paid by or endorsed by any contracting authority, ministry, programme or the European Union. The legal provider is named in the <Link href="/imprint" className="font-semibold">imprint</Link>.
         </p>
       </ContentSection>
 
@@ -83,7 +83,7 @@ export default async function AboutPage() {
 
       {/* WP-117: moved from the home page, unchanged */}
       <Callout title="Please note">
-        <p className="m-0">DefenceGate is an information service, not an official source and not advice. The original publication is authoritative; check it before you act. See the <Link href="/terms" className="font-semibold">terms</Link>.</p>
+        <p className="m-0">DefenceGate Hub is an information service, not an official source and not advice. The original publication is authoritative; check it before you act. See the <Link href="/terms" className="font-semibold">terms</Link>.</p>
       </Callout>
 
       <PageSection title="Questions" id="faq">
