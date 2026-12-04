@@ -11,8 +11,9 @@ import { formatDateTimeUtc } from '@/lib/format';
 const LINK = 'inline-flex min-h-11 items-center text-small font-semibold text-ink lg:min-h-8 lg:whitespace-nowrap';
 
 /**
- * One card: the brand (a row of its own at every width; WP-178: as a column from xl "DefenceGate Hub" was wider than the column
- * the grid had left for it, 198 px in 180, and ran into the first link group on Linux fonts), six link groups side by side from lg (two columns on a
+ * One card: the brand (a row of its own below xl, a column from xl; WP-178: the footer's wordmark is set at 17 px, as "DefenceGate Hub"
+ * at 21 px was 198 px in the 180 px the grid leaves that column and ran into the first link group on Linux fonts, and a row of its own
+ * made the card 475 px high), six link groups side by side from lg (two columns on a
  * phone), then the legal line and the disclaimer at the left and the source line (with the Atom feed) at the right.
  *
  * WP-142: synchronous, with the sources' status read by the layout beside its own call. As an async component the footer was a
@@ -25,9 +26,9 @@ export function Footer({ health }: { health: Health }) {
     <footer className="page pb-4 print:hidden">
       <div className={cn(CARD_SURFACE, 'flex flex-col gap-4 p-5 sm:px-6')}>
         {/* From lg every group is as wide as its longest label: nothing wraps and nothing overlaps (re-audit NEW-9). */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 lg:grid-cols-[repeat(6,auto)] lg:justify-between lg:gap-x-6">
-          <div className="col-span-full flex flex-col items-start gap-2">
-            <Logo href="/" />
+        <div className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 lg:grid-cols-[repeat(6,auto)] lg:justify-between lg:gap-x-6 xl:grid-cols-[minmax(0,1fr)_repeat(6,auto)]">
+          <div className="col-span-full flex flex-col items-start gap-2 xl:col-span-1">
+            <Logo href="/" size={17} />
             <p className="m-0 max-w-[30ch] text-small text-ink-muted">Defence and dual-use tenders and funding calls, in one place.</p>
           </div>
           {FOOTER_GROUPS.map((col) => (
