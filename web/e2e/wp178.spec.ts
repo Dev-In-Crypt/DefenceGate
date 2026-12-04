@@ -22,9 +22,10 @@ for (const scheme of ['light', 'dark'] as const) for (const width of [375, 320])
         ink: getComputedStyle(word).color, gate: getComputedStyle(gate).color,
         oneLine: word.getBoundingClientRect().height <= lineHeight * 1.2,
         wordRight: word.getBoundingClientRect().right, barRight: bar.getBoundingClientRect().right,
-        // every control of the bar stays inside it (the menu button is the last one)
+        // every control of the bar stays inside it (the menu button is the last one); below 375 px with 8 px to spare, as fonts render
+        // wider on Linux than here (CI run 47202359210: 5 px out at 320)
         outside: [...bar.querySelectorAll('a, button')].filter((e) => (e as HTMLElement).offsetParent)
-          .filter((e) => e.getBoundingClientRect().right > bar.getBoundingClientRect().right + 0.5)
+          .filter((e) => e.getBoundingClientRect().right > bar.getBoundingClientRect().right + 0.5 - (innerWidth < 375 ? 8.5 : 0))
           .map((e) => `${e.getAttribute('aria-label') ?? e.textContent} ${Math.round(e.getBoundingClientRect().right)} > ${Math.round(bar.getBoundingClientRect().right)}`),
         pageWidth: document.documentElement.scrollWidth,
       };

@@ -35,11 +35,12 @@ export function LogoMark({ variant = 'default', size = 48, title }: { variant?: 
 
 /**
  * "Defence" in ink + "Gate" in the logo accent (`--logo-gate`: copper, #F09A62 in the dark theme) + " Hub" in ink, Manrope 800. Live text.
- * WP-178: below a 375 px screen the name is set smaller (0.12 px per px of screen, at most 30% smaller): with " Hub" the header's
- * pill was 30 px wider than a 320 px screen, and at 0.08 the menu button still stood 10 px out of it. From 375 px up it is `size`.
+ * WP-178: below a 375 px screen the name is set smaller (0.14 px per px of screen, at most 34% smaller): with " Hub" the header's
+ * pill was 30 px wider than a 320 px screen; at 0.12 the menu button stood 5 px out of it on Linux fonts (CI). With the header's
+ * smaller padding and gaps below 375 px (header-bar.tsx) about 16 px are free there (local fonts). From 375 px up it is `size`.
  */
 export function Wordmark({ size, reversed = false }: { size: number; reversed?: boolean }) {
-  const fontSize = `clamp(${size * 0.7}px, calc(${size}px - (375px - 100vw) * 0.12), ${size}px)`;
+  const fontSize = `clamp(${size * 0.66}px, calc(${size}px - (375px - 100vw) * 0.14), ${size}px)`;
   return (
     <span className={cn('whitespace-nowrap font-sans font-extrabold leading-none tracking-[-0.033em]', reversed ? 'text-[#F4F1EA]' : 'text-ink')} style={{ fontSize }}>
       Defence<span className={reversed ? 'text-[#F09A62]' : 'text-[color:var(--logo-gate)]'}>Gate</span> Hub

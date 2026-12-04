@@ -72,7 +72,7 @@ function Bar({ accountsOpen }: { accountsOpen: boolean }) {
   useEffect(() => { setSub(null); setOpen(false); }, [pathname]);
   return (
     <header className="relative">
-      <div className="flex items-center gap-4 rounded-pill bg-surface py-3 pl-6 pr-3">
+      <div className="flex items-center gap-4 rounded-pill bg-surface py-3 pl-6 pr-3 max-[374px]:gap-3 max-[374px]:pl-4">
         <Logo href="/" />
         <nav ref={deskRef} aria-label="Main" className="hidden flex-1 justify-center gap-2 lg:flex xl:gap-4">
           {MAIN_NAV.map((n) => n.children ? (
@@ -93,7 +93,7 @@ function Bar({ accountsOpen }: { accountsOpen: boolean }) {
             </div>
           ) : <NavLink key={n.key} href={n.href!} label={n.label} active={groupActive(n)} />)}
         </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0 max-[374px]:gap-1">
           {/* WP-121: one search on the home page's first screen: its own (the phone menu keeps the header's) */}
           {pathname !== '/' && <SiteSearchForm id="header-search" compact className="hidden w-48 xl:flex" />}
           {/* A-14/F23: from 1024 px the bar holds the menu; the search field needs 1280 px, so between the two it is a button to the search page */}
