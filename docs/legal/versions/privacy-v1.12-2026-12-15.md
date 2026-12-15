@@ -16,7 +16,7 @@ Version 1.12, published 15 December 2026 (until the company is registered, secti
 
 ## 1. Who is responsible
 
-Until the company that will run the service is registered, the controller is Mykola Bashta, reachable at info@defencegatehub.com; after registration it is the operator identified in the imprint. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.
+Until the company that will run the service is registered, the controller is Mykola Bashta, the founder, reachable at the info mailbox of this site's domain; after registration it is the operator identified in the imprint. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.
 
 ## 2. When you visit the site
 

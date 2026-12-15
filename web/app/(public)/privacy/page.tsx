@@ -49,7 +49,7 @@ export default async function PrivacyPage() {
 
       <ClauseGroup>
       <Clause n={1} title="Who is responsible">
-        <p className={P}>Until the company that will run the service is registered, the controller is Mykola Bashta, reachable at info@defencegatehub.com; after registration it is the operator identified in the <Link href="/imprint" className="font-semibold">imprint</Link>. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.</p>
+        <p className={P}>Until the company that will run the service is registered, the controller is Mykola Bashta, the founder, reachable at the info mailbox of this site's domain; after registration it is the operator identified in the <Link href="/imprint" className="font-semibold">imprint</Link>. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.</p>
       </Clause>
 
       <Clause n={2} title="When you visit the site">

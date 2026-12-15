@@ -51,7 +51,7 @@ def test_privacy_112_names_the_controller_until_registration():
     assert accounts.PRIVACY_VERSION == "1.12"
     text = PAGE.read_text(encoding="utf-8")
     assert "lead=\"Version 1.12, published 15 December 2026 (until the company is registered, section 1 names the controller; nothing else changed)." in text
-    assert "the controller is Mykola Bashta, reachable at info@defencegatehub.com" in text
+    assert "the controller is Mykola Bashta, the founder, reachable at the info mailbox" in text
     versions = ROOT / "docs" / "legal" / "versions"
     old = (versions / "privacy-v1.11-2026-12-03.md").read_text(encoding="utf-8").splitlines()
     new = (versions / "privacy-v1.12-2026-12-15.md").read_text(encoding="utf-8").splitlines()
