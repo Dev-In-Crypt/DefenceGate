@@ -38,11 +38,22 @@ def test_privacy_110_describes_the_detailed_visit_statistics():
 
 def test_privacy_111_is_110_under_the_name_defencegate_hub():
     """Privacy 1.11 (3 December 2026, WP-178): the product's name is DefenceGate Hub; the lead is the only change."""
-    assert accounts.PRIVACY_VERSION == "1.11"
-    text = PAGE.read_text(encoding="utf-8")
-    assert "lead=\"Version 1.11, published 3 December 2026 (the service's name is now DefenceGate Hub; nothing else changed)." in text
+    assert accounts._version(accounts.PRIVACY_VERSION) >= accounts._version("1.11")   # 1.12 keeps the name
     versions = ROOT / "docs" / "legal" / "versions"
     old = (versions / "privacy-v1.10-2026-11-15.md").read_text(encoding="utf-8").splitlines()
     new = (versions / "privacy-v1.11-2026-12-03.md").read_text(encoding="utf-8").splitlines()
     # the header line and the lead differ; every other line is 1.10 word for word
     assert [i for i, (a, b) in enumerate(zip(old, new, strict=True)) if a != b] == [0, 4]
+
+
+def test_privacy_112_names_the_controller_until_registration():
+    """Privacy 1.12 (15 December 2026, owner's decision): the founder is the controller until the company is registered."""
+    assert accounts.PRIVACY_VERSION == "1.12"
+    text = PAGE.read_text(encoding="utf-8")
+    assert "lead=\"Version 1.12, published 15 December 2026 (until the company is registered, section 1 names the controller; nothing else changed)." in text
+    assert "the controller is Mykola Bashta, reachable at info@defencegatehub.com" in text
+    versions = ROOT / "docs" / "legal" / "versions"
+    old = (versions / "privacy-v1.11-2026-12-03.md").read_text(encoding="utf-8").splitlines()
+    new = (versions / "privacy-v1.12-2026-12-15.md").read_text(encoding="utf-8").splitlines()
+    # the header line, the lead and the controller sentence differ; every other line is 1.11 word for word
+    assert [i for i, (a, b) in enumerate(zip(old, new, strict=True)) if a != b] == [0, 4, 18]

@@ -123,7 +123,7 @@ SEARCH_RESULTS = 100           # how many newest matches are read to count the n
 # an account that accepted an older one. Keep in step with web/app/(public)/terms and privacy,
 # and keep a dated copy of the text in docs/legal/versions/.
 TERMS_VERSION = "2.3"          # published 3 December 2026 (WP-178: the name DefenceGate Hub; 2.2 by WP-140)
-PRIVACY_VERSION = "1.11"       # published 3 December 2026 (WP-178: the name DefenceGate Hub; 1.10 visit statistics, section 3)
+PRIVACY_VERSION = "1.12"       # published 15 December 2026 (controller named until registration; 1.11 the name DefenceGate Hub)
 # WP-123: the first privacy notice that describes accounts with a password (published as 1.7,
 # docs/legal/versions/privacy-v1.7-2026-10-26.md). Accounts stay closed while the published one is
 # older, whatever the mail relay says: nobody is asked for a password the notice says we do not use.

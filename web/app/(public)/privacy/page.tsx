@@ -32,7 +32,7 @@ export default async function PrivacyPage() {
       toc
       crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy notice', href: '/privacy' }]}
       title="Privacy notice"
-      lead="Version 1.11, published 3 December 2026 (the service's name is now DefenceGate Hub; nothing else changed). It says what happens today and what will apply once sign-in opens. It is updated before anything that changes it goes live."
+      lead="Version 1.12, published 15 December 2026 (until the company is registered, section 1 names the controller; nothing else changed). It says what happens today and what will apply once sign-in opens. It is updated before anything that changes it goes live."
     >
       <Callout title="In short">
         <ClauseList items={[
@@ -49,7 +49,7 @@ export default async function PrivacyPage() {
 
       <ClauseGroup>
       <Clause n={1} title="Who is responsible">
-        <p className={P}>The controller is the operator identified in the <Link href="/imprint" className="font-semibold">imprint</Link>. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.</p>
+        <p className={P}>Until the company that will run the service is registered, the controller is Mykola Bashta, reachable at info@defencegatehub.com; after registration it is the operator identified in the <Link href="/imprint" className="font-semibold">imprint</Link>. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.</p>
       </Clause>
 
       <Clause n={2} title="When you visit the site">
