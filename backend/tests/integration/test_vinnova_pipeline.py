@@ -159,6 +159,10 @@ def test_a_call_whose_deadline_passes_closes_though_its_payload_did_not_change(
     assert conn.execute("SELECT status FROM call").fetchone()["status"] == "open"
 
     monkeypatch.setattr(vinnova, "status", lambda record, now=None: "closed")
+    # the night after the deadline is in the deadline's year; without this the test failed from
+    # 12 December to 31 December, when TODAY + 20 days falls in the next year and the round left scope
+    in_scope = vinnova.in_scope
+    monkeypatch.setattr(vinnova, "in_scope", lambda r, today=None: in_scope(r, today=vinnova.deadline(r).date()))
     pipeline.run_vinnova()
     assert conn.execute("SELECT status FROM call").fetchone()["status"] == "closed"
     last = conn.execute(
