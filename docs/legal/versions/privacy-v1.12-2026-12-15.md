@@ -1,4 +1,4 @@
-Static copy of the privacy text as published, version 1.12, 15 December 2026 (owner's decision of 15 December 2026: until the company is registered, section 1 names the founder as controller, with no address). Extracted from the page source; formatting simplified. The first paragraph of section 5 ("Sign-in is not open yet. ...") is on the page only while accounts are closed. Not edited after publication. Changes from 1.11: the lead and the first sentence of section 1; everything else is word for word 1.11.
+Static copy of the privacy text as published, version 1.12, 15 December 2026 (owner's decision of 15 December 2026: until the company is registered, section 1 names the founder as controller, with no address). Extracted from the page source; formatting simplified. The first paragraph of section 5 ("Sign-in is not open yet. ...") is on the page only while accounts are closed. Not edited after publication, except that the founder's name was removed from this copy on 17 December 2026 at his request (the published page named him). Changes from 1.11: the lead and the first sentence of section 1; everything else is word for word 1.11.
 
 # Privacy notice
 
@@ -16,7 +16,7 @@ Version 1.12, published 15 December 2026 (until the company is registered, secti
 
 ## 1. Who is responsible
 
-Until the company that will run the service is registered, the controller is Mykola Bashta, the founder, reachable at the info mailbox of this site's domain; after registration it is the operator identified in the imprint. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.
+Until the company that will run the service is registered, the controller is [the founder's name, removed from this copy on his request of 17 December 2026], the founder, reachable at the info mailbox of this site's domain; after registration it is the operator identified in the imprint. The imprint is where the name, address and contact for privacy matters are given and, where one is required, the representative in the Union and the data protection officer.
 
 ## 2. When you visit the site
 
