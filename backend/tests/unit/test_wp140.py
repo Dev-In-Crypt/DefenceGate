@@ -64,13 +64,13 @@ def test_the_published_versions_are_the_pages_and_the_archived_copies():
     assert accounts._version(accounts.PRIVACY_VERSION) >= accounts._version(accounts.PASSWORD_PRIVACY_VERSION)
     privacy = (PAGES / "privacy" / "page.tsx").read_text(encoding="utf-8")
     terms = (PAGES / "terms" / "page.tsx").read_text(encoding="utf-8")
-    # Privacy 1.12 was published on 15 December 2026 (controller until registration), terms 2.3 on 3 December 2026 (WP-178, the name
+    # Privacy 1.13 was published on 17 December 2026 (the founder's name off the site again), terms 2.3 on 3 December 2026 (WP-178, the name
     # DefenceGate Hub). Each page names the version in
     # force and its dated static copy exists.
-    assert f'lead="Version {accounts.PRIVACY_VERSION}, published 15 December 2026' in privacy
+    assert f'lead="Version {accounts.PRIVACY_VERSION}, published 17 December 2026' in privacy
     assert f'lead="Version {accounts.TERMS_VERSION}, published 3 December 2026' in terms
     versions = ROOT / "docs" / "legal" / "versions"
-    assert (versions / f"privacy-v{accounts.PRIVACY_VERSION}-2026-12-15.md").is_file()
+    assert (versions / f"privacy-v{accounts.PRIVACY_VERSION}-2026-12-17.md").is_file()
     assert (versions / f"terms-v{accounts.TERMS_VERSION}-2026-12-03.md").is_file()
     # WP-178: terms 2.3 are 2.2 with the product's name DefenceGate Hub, and a new lead (line 4); line 0 is the copy's own header
     old = (versions / "terms-v2.2-2026-10-26.md").read_text(encoding="utf-8").splitlines()

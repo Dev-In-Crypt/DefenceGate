@@ -21,5 +21,6 @@ Privacy 1.9 (11 November 2026, owner's request of the same day): section 12, e-m
 Privacy 1.10 (15 November 2026, owner's approval the same day of docs/legal/drafts/privacy-1.10-stats.md): section 3 visit statistics (page address, referring site, device; country as separate totals) and the In short line; the rest is 1.9 word for word. Terms stay 2.2.
 Privacy 1.11 and Terms 2.3 (3 December 2026, WP-178, owner's decision of the same day): the product's name is DefenceGate Hub; the rest is 1.10 / 2.2 word for word (the privacy text does not name the product, so only its lead changed; the terms name it seven times).
 Privacy 1.12 (15 December 2026, owner's decision of the same day): until the company is registered, section 1 names the founder as controller with the mailbox as contact, no address; the rest is 1.11 word for word. Terms stay 2.3.
+Privacy 1.13 (17 December 2026, owner's request of the same day): the founder's name is taken off the site; section 1 refers to the imprint for the controller again, word for word as in 1.11. Terms stay 2.3.
 Terms 1.1 and earlier, Privacy 1.2 and earlier: texts are in git history only
 (`git log -- "web/app/(public)/terms/page.tsx"`), not copied here.

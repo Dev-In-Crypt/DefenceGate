@@ -48,12 +48,22 @@ def test_privacy_111_is_110_under_the_name_defencegate_hub():
 
 def test_privacy_112_names_the_controller_until_registration():
     """Privacy 1.12 (15 December 2026, owner's decision): the founder is the controller until the company is registered."""
-    assert accounts.PRIVACY_VERSION == "1.12"
-    text = PAGE.read_text(encoding="utf-8")
-    assert "lead=\"Version 1.12, published 15 December 2026 (until the company is registered, section 1 names the controller; nothing else changed)." in text
-    assert "the controller is Mykola Bashta, the founder, reachable at the info mailbox" in text
+    assert accounts._version(accounts.PRIVACY_VERSION) >= accounts._version("1.12")
     versions = ROOT / "docs" / "legal" / "versions"
     old = (versions / "privacy-v1.11-2026-12-03.md").read_text(encoding="utf-8").splitlines()
     new = (versions / "privacy-v1.12-2026-12-15.md").read_text(encoding="utf-8").splitlines()
     # the header line, the lead and the controller sentence differ; every other line is 1.11 word for word
+    assert [i for i, (a, b) in enumerate(zip(old, new, strict=True)) if a != b] == [0, 4, 18]
+
+
+def test_privacy_113_takes_the_founders_name_off_the_site():
+    """Privacy 1.13 (17 December 2026, owner's request): no personal name on the page; section 1 is as in 1.11 again."""
+    assert accounts.PRIVACY_VERSION == "1.13"
+    text = PAGE.read_text(encoding="utf-8")
+    assert "lead=\"Version 1.13, published 17 December 2026 (section 1 again refers to the imprint for the controller; nothing else changed)." in text
+    assert "Bashta" not in text and "Mykola" not in text
+    assert "The controller is the operator identified in the " in text
+    versions = ROOT / "docs" / "legal" / "versions"
+    old = (versions / "privacy-v1.12-2026-12-15.md").read_text(encoding="utf-8").splitlines()
+    new = (versions / "privacy-v1.13-2026-12-17.md").read_text(encoding="utf-8").splitlines()
     assert [i for i, (a, b) in enumerate(zip(old, new, strict=True)) if a != b] == [0, 4, 18]
